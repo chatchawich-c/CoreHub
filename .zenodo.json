@@ -1,7 +1,7 @@
 {
   "title": "CoreHub: Central Benchmark, Formal Verification & Documentation Portal for the *Core Ecosystem",
   "upload_type": "software",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Central benchmark suite, Z3/Lean 4 formal verification runner, artifact renderer, and umbrella documentation portal for AnemoCore, AetioCore, StromaCore, and InvariaCore under *Core Standard v1.0. Supported by the European Union Erasmus+ CBHE project ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220).",
   "creators": [
     {
