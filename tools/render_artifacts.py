@@ -52,17 +52,22 @@ def main() -> None:
                     "peak_rss_mib": 0.0,
                     "results": data,
                 }
-            rss_str = f"`{data.get('peak_rss_mib', 0.0)} MiB`"
+            # Normalize RSS fields (support both peak_rss_mib and peak_rss_mb)
+            rss_val = data.get('peak_rss_mib')
+            if rss_val is None:
+                mb_val = data.get('peak_rss_mb', 0.0)
+                rss_val = mb_val / 1.024 if isinstance(mb_val, (int, float)) else 0.0
+            rss_str = f"`{float(rss_val):.1f} MiB`"
             tbl = [
                 f"# {data['library']} `v{data['version']}` Benchmark Summary",
                 "",
-                f"- **Peak RSS:** `{data['peak_rss_mib']} MiB` (Budget `<= 150.0 MiB`)",
+                f"- **Peak RSS:** `{float(rss_val):.1f} MiB` (Budget `<= 150.0 MiB`)",
                 "",
                 "| Suite | Engine | Fit (ms) | Infer p50 (ms) | Infer p99 (ms) | Metric (Accuracy / Error / Guarantee) |",
-                "| :--- | :--- | :--- | :--- | :--- |",
+                "| :--- | :--- | ---: | ---: | ---: | :--- |",
             ]
             for r in data["results"]:
-                                tbl.append(f"| {r['suite']} | `{r['engine']}` | `{r['fit_ms']:.3f}` | `{r['infer_p50_ms']:.3f}` | `{r['infer_p99_ms']:.3f}` | `{r['metric']}` |")
+                tbl.append(f"| {r['suite']} | `{r['engine']}` | `{r['fit_ms']:.3f}` | `{r['infer_p50_ms']:.3f}` | `{r['infer_p99_ms']:.3f}` | `{r['metric']}` |")
             (art_dir / "summary_table.md").write_text("\n".join(tbl) + "\n", encoding="utf-8")
             _render_svg_bar(data["library"], data["results"], art_dir / "figures" / "latency.svg")
         z3_status = "PASS" if z_path.exists() and "PASS" in z_path.read_text(encoding="utf-8") else "SKIPPED"
