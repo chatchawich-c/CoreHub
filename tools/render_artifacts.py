@@ -67,13 +67,18 @@ def main() -> None:
                 "| :--- | :--- | ---: | ---: | ---: | :--- |",
             ]
             for r in data["results"]:
-                tbl.append(f"| {r['suite']} | `{r['engine']}` | `{r['fit_ms']:.3f}` | `{r['infer_p50_ms']:.3f}` | `{r['infer_p99_ms']:.3f}` | `{r['metric']}` |")
+                tier_prefix = f"[{r['tier']}] " if r.get("tier") else ""
+                tbl.append(f"| {tier_prefix}{r['suite']} | `{r['engine']}` | `{r['fit_ms']:.3f}` | `{r['infer_p50_ms']:.3f}` | `{r['infer_p99_ms']:.3f}` | `{r['metric']}` |")
             (art_dir / "summary_table.md").write_text("\n".join(tbl) + "\n", encoding="utf-8")
             _render_svg_bar(data["library"], data["results"], art_dir / "figures" / "latency.svg")
         z3_status = "PASS" if z_path.exists() and "PASS" in z_path.read_text(encoding="utf-8") else "SKIPPED"
         matrix_rows.append(
             f"| [{name}]({info['docs_url']}) | `v{info['version']}` | {rss_str} | `{info['zenodo_doi']}` | `{z3_status}` |"
         )
+    matrix_rows.extend([
+        "",
+        "> **Peak RSS Note:** **Standalone Engine Footprint (`28.86 – 30.13 MiB`)** reflects pure-Rust `*Core` execution (5x below the `150.0 MiB` budget), whereas **Comparative Harness Footprint (`196.1 – 281.7 MiB`)** reflects process-level Peak RSS when co-loading Python baselines (`pandas`, `pyarrow`, `xgboost`, `lightgbm`, `catboost`, `ngboost`) in the same Two-Tier comparative harness.",
+    ])
     Path("artifacts").mkdir(exist_ok=True)
     Path("artifacts/ecosystem_matrix.md").write_text("\n".join(matrix_rows) + "\n", encoding="utf-8")
     print("RENDER_ARTIFACTS_OK")

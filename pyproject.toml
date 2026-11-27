@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "corehub-eco"
-version = "0.1.1"
+version = "0.1.2"
 description = "Central Benchmark, Formal Verification, and Umbrella Docs Portal for the *Core Ecosystem"
 readme = "README.md"
 requires-python = ">=3.10"

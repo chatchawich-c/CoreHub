@@ -1,4 +1,4 @@
-# `*Core` Ecosystem Hub (`v0.1.1`)
+# `*Core` Ecosystem Hub (`v0.1.2`)
 
 Central benchmark suite, Z3/Lean 4 formal verification runner, and umbrella documentation portal for the **`*Core Standard v1.0`** ecosystem:
 

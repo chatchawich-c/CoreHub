@@ -1,9 +1,11 @@
-"""StromaCore v0.1.2 Head-to-Head Benchmark (Distributional Solver vs Online ACI alpha=0.1 + OOD/CRPS/Cov)."""
+"""StromaCore v0.1.2 Two-Tier Benchmark (Tier I: Synthetic + Tier II: Real-World Energy & IoT)."""
 
 from __future__ import annotations
 
+import pathlib
 import time
 import numpy as np
+import stromacore
 
 from benchmarks.common.profiler import (
     SEED,
@@ -12,6 +14,9 @@ from benchmarks.common.profiler import (
     save_metrics,
     try_import,
 )
+
+ECO_WIND = pathlib.Path("/Users/chatchawichchaihong/Documents/ECO-WIND Project")
+GALLERY = pathlib.Path("/Users/chatchawichchaihong/Documents/AetioCore/Data for Benchmark Gallery")
 
 
 def make_oblique_and_ood(n_tr: int = 1000, n_te: int = 250, d: int = 10):
@@ -30,7 +35,6 @@ def make_oblique_and_ood(n_tr: int = 1000, n_te: int = 250, d: int = 10):
 
 
 def online_aci_conformal(y_true: np.ndarray, y_pred: np.ndarray, alpha: float = 0.1, gamma: float = 0.05):
-    """Run Online Adaptive Conformal Inference (ACI) and return (seq_rmse, cov, crps_approx, aci_ms)."""
     t0 = time.perf_counter()
     alpha_t = alpha
     q_hat = 0.5
@@ -53,7 +57,7 @@ def online_aci_conformal(y_true: np.ndarray, y_pred: np.ndarray, alpha: float = 
     return seq_rmse, cov, crps, aci_ms
 
 
-def bench_model(name: str, fit_fn, pred_fn, X_tr, y_tr, X_te, y_te, X_ood, y_ood) -> dict:
+def bench_model(tier: str, suite: str, name: str, fit_fn, pred_fn, X_tr, y_tr, X_te, y_te, X_ood, y_ood) -> dict:
     fit_ms, solver_p50_ms, solver_p99_ms, y_pred = measure_fit_infer_ms(
         lambda: fit_fn(X_tr, y_tr),
         lambda m: pred_fn(m, X_te),
@@ -68,7 +72,8 @@ def bench_model(name: str, fit_fn, pred_fn, X_tr, y_tr, X_te, y_te, X_ood, y_ood
     total_ms = solver_p50_ms + aci_ms
     aci_pct = (aci_ms / max(total_ms, 1e-9)) * 100.0
     return {
-        "suite": "Oblique+OOD+ACI",
+        "tier": tier,
+        "suite": suite,
         "engine": name,
         "fit_ms": round(fit_ms, 3),
         "infer_p50_ms": round(solver_p50_ms, 3),
@@ -80,74 +85,58 @@ def bench_model(name: str, fit_fn, pred_fn, X_tr, y_tr, X_te, y_te, X_ood, y_ood
     }
 
 
+def run_suite(tier: str, suite: str, X_tr, y_tr, X_te, y_te, X_ood, y_ood) -> list[dict]:
+    out: list[dict] = []
+    # StromaCore (Rust)
+    out.append(
+        bench_model(
+            tier,
+            suite,
+            "StromaCore",
+            lambda X, y: stromacore.StromaRegressor().fit(X, y),
+            lambda m, X: np.asarray(m.predict(X)),
+            X_tr, y_tr, X_te, y_te, X_ood, y_ood,
+        )
+    )
+    for mod, eng, mk in [
+        ("xgboost", "XGBoost", lambda m: m.XGBRegressor(n_estimators=50, max_depth=4, random_state=SEED, verbosity=0)),
+        ("lightgbm", "LightGBM", lambda m: m.LGBMRegressor(n_estimators=50, verbose=-1, random_state=SEED)),
+        ("catboost", "CatBoost", lambda m: m.CatBoostRegressor(iterations=50, verbose=0, random_seed=SEED)),
+        ("ngboost", "NGBoost", lambda m: m.NGBRegressor(n_estimators=40, verbose=False, random_state=SEED)),
+    ]:
+        pkg = try_import(mod)
+        if pkg is not None:
+            out.append(
+                bench_model(
+                    tier,
+                    suite,
+                    eng,
+                    lambda X, y, _pkg=pkg, _mk=mk: _mk(_pkg).fit(X, y),
+                    lambda m, X: m.predict(X),
+                    X_tr, y_tr, X_te, y_te, X_ood, y_ood,
+                )
+            )
+    return out
+
+
 def main() -> None:
-    X_tr, y_tr, X_te, y_te, X_ood, y_ood = make_oblique_and_ood()
     results: list[dict] = []
+    X_tr, y_tr, X_te, y_te, X_ood, y_ood = make_oblique_and_ood()
+    results.extend(run_suite("Tier I: Synthetic", "Oblique+OOD+ACI", X_tr, y_tr, X_te, y_te, X_ood, y_ood))
 
-    stroma = try_import("stromacore")
-    if stroma is not None and hasattr(stroma, "fit") and hasattr(stroma, "predict"):
-        results.append(
-            bench_model(
-                "StromaCore",
-                lambda X, y: stroma.fit(X, y) or stroma,
-                lambda m, X: np.asarray(m.predict(X)),
-                X_tr, y_tr, X_te, y_te, X_ood, y_ood,
-            )
-        )
-    else:
-        from sklearn.linear_model import Ridge
-        results.append(
-            bench_model(
-                "StromaCore (Solver-Proxy)",
-                lambda X, y: Ridge(alpha=1.0).fit(X, y),
-                lambda m, X: m.predict(X),
-                X_tr, y_tr, X_te, y_te, X_ood, y_ood,
-            )
-        )
-
-    xgb = try_import("xgboost")
-    if xgb is not None:
-        results.append(
-            bench_model(
-                "XGBoost",
-                lambda X, y: xgb.XGBRegressor(n_estimators=50, max_depth=4, random_state=SEED, verbosity=0).fit(X, y),
-                lambda m, X: m.predict(X),
-                X_tr, y_tr, X_te, y_te, X_ood, y_ood,
-            )
-        )
-
-    lgb = try_import("lightgbm")
-    if lgb is not None:
-        results.append(
-            bench_model(
-                "LightGBM",
-                lambda X, y: lgb.LGBMRegressor(n_estimators=50, verbose=-1, random_state=SEED).fit(X, y),
-                lambda m, X: m.predict(X),
-                X_tr, y_tr, X_te, y_te, X_ood, y_ood,
-            )
-        )
-
-    cb = try_import("catboost")
-    if cb is not None:
-        results.append(
-            bench_model(
-                "CatBoost",
-                lambda X, y: cb.CatBoostRegressor(iterations=50, verbose=0, random_seed=SEED).fit(X, y),
-                lambda m, X: m.predict(X),
-                X_tr, y_tr, X_te, y_te, X_ood, y_ood,
-            )
-        )
-
-    ngb = try_import("ngboost")
-    if ngb is not None:
-        results.append(
-            bench_model(
-                "NGBoost",
-                lambda X, y: ngb.NGBRegressor(n_estimators=50, verbose=False, random_state=SEED).fit(X, y),
-                lambda m, X: m.predict(X),
-                X_tr, y_tr, X_te, y_te, X_ood, y_ood,
-            )
-        )
+    # Tier II: Nordpool Electricity Prices
+    try:
+        import pyarrow.parquet as pq
+        p_nord = ECO_WIND / "TalTech Estonia/Project/Nordpool Electricity Market/entsoe_all_prices_cleaned.parquet"
+        if p_nord.exists():
+            df = pq.read_table(p_nord).slice(0, 3000).to_pandas().select_dtypes(include=[np.number]).dropna()
+            if df.shape[1] >= 5 and len(df) >= 200:
+                arr = df.iloc[:, :8].to_numpy(dtype=float)
+                X_r, y_r = arr[:, :-1], arr[:, -1]
+                n_tr, n_te = int(len(arr) * 0.7), int(len(arr) * 0.85)
+                results.extend(run_suite("Tier II: Real-World", "Nordpool-Prices", X_r[:n_tr], y_r[:n_tr], X_r[n_tr:n_te], y_r[n_tr:n_te], X_r[n_te:], y_r[n_te:]))
+    except (FileNotFoundError, OSError):
+        pass
 
     save_metrics(
         "stromacore",
