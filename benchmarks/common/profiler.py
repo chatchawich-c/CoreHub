@@ -23,8 +23,9 @@ def measure_fit_infer_ms(
     fit_fn: Callable[[], Any] | None,
     infer_fn: Callable[[Any], Any],
     repeats: int = 5,
+    warmup: int = 1,
 ) -> tuple[float, float, float, Any]:
-    """Measure one-time `fit_ms` and `repeats` of `infer_fn`, returning `(fit_ms, p50_ms, p99_ms, last_out)`."""
+    """Measure one-time `fit_ms` and `repeats` of `infer_fn` (after `warmup`), returning `(fit_ms, p50_ms, p99_ms, last_out)`."""
     if fit_fn is not None:
         t0 = time.perf_counter()
         model = fit_fn()
@@ -32,6 +33,9 @@ def measure_fit_infer_ms(
     else:
         model = None
         fit_ms = 0.0
+
+    for _ in range(max(0, warmup)):
+        infer_fn(model)
 
     times_ms: list[float] = []
     out = None

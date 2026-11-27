@@ -10,7 +10,7 @@ from pathlib import Path
 def _render_svg_bar(title: str, rows: list[dict], out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     items = rows[:6]
-    max_ms = max((float(r["p50_ms"]) for r in items), default=1.0)
+    max_ms = max((float(r.get("infer_p50_ms", r.get("p50_ms", 0.0))) for r in items), default=1.0)
     max_ms = max(max_ms, 1e-6)
     h = 44 + len(items) * 32
     lines = [
@@ -20,7 +20,7 @@ def _render_svg_bar(title: str, rows: list[dict], out_path: Path) -> None:
     ]
     for i, r in enumerate(items):
         y = 40 + i * 32
-        val = float(r["p50_ms"])
+        val = float(r.get("infer_p50_ms", r.get("p50_ms", 0.0)))
         w = max(4.0, (val / max_ms) * 280.0)
         label = f'{r["engine"]}: {r["suite"]}'[:34]
         color = "#2563eb" if "Core" in r["engine"] or "core" in r["engine"] else "#64748b"
