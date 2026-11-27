@@ -1,10 +1,25 @@
-# CoreHub (`v0.1.0`)
+# CoreHub `v0.1.2`
 
-Central Benchmark Suite, Formal Verification (`Z3` / `Lean 4`), Artifact Renderer, and Umbrella Documentation Portal for the **`*Core Standard v1.0`** ecosystem:
+[![DOI](https://img.shields.io/badge/Zenodo-CoreHub%20v0.1.2-blue)](https://zenodo.org)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://chatchawich-c.github.io/CoreHub/)
+[![PyPI version](https://img.shields.io/pypi/v/corehub.svg)](https://pypi.org/project/corehub/)
+[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg)](https://github.com/chatchawich-c/CoreHub)
 
-- **AnemoCore** (`v0.3.5`) — Wind Energy WRA, Wake, Tribology & KAM-VSG Grid Control
-- **AetioCore** (`v0.1.6`) — Structural Equation Modeling (`aetiocore-sem`) & White-Box Causal DL (`aetiocore-sem-dl`)
-- **StromaCore** (`v0.1.2`) — 4-Stratum Tabular, OOD, Streaming RLS & Conformal Sequence Engine (`stromacore`)
-- **InvariaCore** (`v0.2.2`) — White-Box Cyber-Physical Security, Finance/AML & Audit Engine (`invariacore`, `invariacore-dl`)
+## Overview
 
-Supported by the **European Union Erasmus+ CBHE project ECO-WIND** (Grant No. `ERASMUS-EDU-2025-CBHE-101177220`).
+Central benchmark suite, Z3/Lean 4 formal verification runner, and umbrella documentation portal for the Pure-Rust `*Core` scientific ecosystem.
+
+## Installation
+
+```bash
+pip install corehub
+```
+
+## Documentation & Benchmarks
+
+- **Central Benchmark Portal:** [https://chatchawich-c.github.io/CoreHub/benchmarks/](https://chatchawich-c.github.io/CoreHub/benchmarks/)
+- **Dataset Catalog (with DOIs):** [https://chatchawich-c.github.io/CoreHub/datasets/](https://chatchawich-c.github.io/CoreHub/datasets/)
+
+## Funding Attribution
+
+EU Erasmus+ CBHE **ECO-WIND** (Grant No. `ERASMUS-EDU-2025-CBHE-101177220`).

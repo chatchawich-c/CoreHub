@@ -32,13 +32,12 @@ theme:
   - search.highlight
   - content.code.copy
 markdown_extensions:
+- admonition
+- tables
 - pymdownx.arithmatex:
     generic: true
-- pymdownx.snippets
-- pymdownx.superfences
+- pymdownx.highlight
 - pymdownx.inlinehilite
-- admonition
-- toc:
-    permalink: true
+- pymdownx.superfences
 copyright: 'Copyright &copy; 2026 Chatchawich Chaihong (ORCID: 0009-0000-7379-5738)
   &mdash; EU Erasmus+ CBHE ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220)'
