@@ -1,0 +1,48 @@
+[hub]
+name = "CoreHub"
+version = "0.1.0"
+standard = "*Core Standard v1.0"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/chatchawich-c/CoreHub"
+docs_url = "https://chatchawich-c.github.io/CoreHub"
+
+[funding]
+program = "European Union Erasmus+ CBHE"
+project = "ECO-WIND"
+grant_no = "ERASMUS-EDU-2025-CBHE-101177220"
+
+[spokes.anemocore]
+version = "0.3.5"
+local_path = "../AnemoCore"
+pypi_packages = ["anemocore"]
+repository = "https://github.com/chatchawich-c/AnemoCore"
+docs_url = "https://chatchawich-c.github.io/AnemoCore"
+zenodo_doi = "10.5281/zenodo.24495520"
+certificate_domain = "Betz bound (Cp <= 16/27) & KAM-VSG stability"
+
+[spokes.aetiocore]
+version = "0.1.6"
+local_path = "../AetioCore"
+pypi_packages = ["aetiocore-sem", "aetiocore-sem-dl"]
+repository = "https://github.com/chatchawich-c/AetioCore"
+docs_url = "https://chatchawich-c.github.io/AetioCore"
+zenodo_doi = "10.5281/zenodo.24568459"
+certificate_domain = "DAG acyclicity & positive-definite Sigma(theta)"
+
+[spokes.stromacore]
+version = "0.1.2"
+local_path = "../StromaCore"
+pypi_packages = ["stromacore"]
+repository = "https://github.com/chatchawich-c/StromaCore"
+docs_url = "https://chatchawich-c.github.io/StromaCore"
+zenodo_doi = "10.5281/zenodo.24572199"
+certificate_domain = "Monotonicity (slope >= 0) & Lipschitz bound"
+
+[spokes.invariacore]
+version = "0.2.2"
+local_path = "../InvariaCore"
+pypi_packages = ["invariacore", "invariacore-dl"]
+repository = "https://github.com/chatchawich-c/InvariaCore"
+docs_url = "https://chatchawich-c.github.io/InvariaCore"
+zenodo_doi = "10.5281/zenodo.24570209"
+certificate_domain = "Null-space collapse (sigma_min > 0), account conservation & Nash payoff <= 0"

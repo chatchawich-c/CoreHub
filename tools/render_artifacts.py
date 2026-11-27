@@ -1,0 +1,70 @@
+"""Render metrics.json and z3_report.md into Markdown summary tables and SVG figures."""
+
+from __future__ import annotations
+
+import json
+import tomllib
+from pathlib import Path
+
+
+def _render_svg_bar(title: str, rows: list[dict], out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    items = rows[:6]
+    max_ms = max((float(r["p50_ms"]) for r in items), default=1.0)
+    max_ms = max(max_ms, 1e-6)
+    h = 44 + len(items) * 32
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="{h}" viewBox="0 0 640 {h}">',
+        '<rect width="100%" height="100%" fill="#ffffff" rx="6"/>',
+        f'<text x="16" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">{title} (p50 ms)</text>',
+    ]
+    for i, r in enumerate(items):
+        y = 40 + i * 32
+        val = float(r["p50_ms"])
+        w = max(4.0, (val / max_ms) * 280.0)
+        label = f'{r["engine"]}: {r["suite"]}'[:34]
+        color = "#2563eb" if "Core" in r["engine"] or "core" in r["engine"] else "#64748b"
+        lines.append(f'<text x="16" y="{y + 15}" font-family="sans-serif" font-size="11" fill="#334155">{label}</text>')
+        lines.append(f'<rect x="270" y="{y + 2}" width="{w:.1f}" height="18" fill="{color}" rx="3"/>')
+        lines.append(f'<text x="{276 + w:.1f}" y="{y + 15}" font-family="sans-serif" font-size="11" fill="#0f172a">{val:.3f} ms</text>')
+    lines.append("</svg>")
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    eco = tomllib.loads(Path("ecosystem.toml").read_text(encoding="utf-8"))
+    matrix_rows = [
+        "| Spoke | Version | Peak RSS | Zenodo DOI | Z3 Verification |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for name, info in eco["spokes"].items():
+        art_dir = Path("artifacts") / name
+        m_path = art_dir / "metrics.json"
+        z_path = art_dir / "z3_report.md"
+        rss_str = "N/A"
+        if m_path.exists():
+            data = json.loads(m_path.read_text(encoding="utf-8"))
+            rss_str = f"`{data['peak_rss_mib']} MiB`"
+            tbl = [
+                f"# {data['library']} `v{data['version']}` Benchmark Summary",
+                "",
+                f"- **Peak RSS:** `{data['peak_rss_mib']} MiB` (Budget `<= 150.0 MiB`)",
+                "",
+                "| Suite | Engine | p50 (ms) | p99 (ms) | Metric |",
+                "| :--- | :--- | :--- | :--- | :--- |",
+            ]
+            for r in data["results"]:
+                tbl.append(f"| {r['suite']} | `{r['engine']}` | `{r['p50_ms']:.3f}` | `{r['p99_ms']:.3f}` | `{r['metric']}` |")
+            (art_dir / "summary_table.md").write_text("\n".join(tbl) + "\n", encoding="utf-8")
+            _render_svg_bar(data["library"], data["results"], art_dir / "figures" / "latency.svg")
+        z3_status = "PASS" if z_path.exists() and "PASS" in z_path.read_text(encoding="utf-8") else "SKIPPED"
+        matrix_rows.append(
+            f"| [{name}]({info['docs_url']}) | `v{info['version']}` | {rss_str} | `{info['zenodo_doi']}` | `{z3_status}` |"
+        )
+    Path("artifacts").mkdir(exist_ok=True)
+    Path("artifacts/ecosystem_matrix.md").write_text("\n".join(matrix_rows) + "\n", encoding="utf-8")
+    print("RENDER_ARTIFACTS_OK")
+
+
+if __name__ == "__main__":
+    main()

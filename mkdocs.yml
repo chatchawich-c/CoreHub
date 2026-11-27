@@ -1,0 +1,31 @@
+site_name: "*Core Ecosystem Hub"
+site_url: https://chatchawich-c.github.io/CoreHub
+repo_url: https://github.com/chatchawich-c/CoreHub
+repo_name: CoreHub
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Formal Verification: verification.md
+  - Benchmarks: benchmarks.md
+  - ECO-WIND 66 Papers: papers.md
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+  features:
+    - navigation.tabs
+    - navigation.top
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - admonition
+  - toc:
+      permalink: true

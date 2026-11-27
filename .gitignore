@@ -1,0 +1,21 @@
+# Build & virtual environments
+.venv/
+venv/
+site/
+dist/
+build/
+target/
+__pycache__/
+*.py[cod]
+*.whl
+*.tar.gz
+.DS_Store
+catboost_info/
+
+# Raw datasets (Zero-Duplication Policy)
+*.parquet
+*.csv
+*.mat
+*.xlsx
+*.nc
+data/raw/

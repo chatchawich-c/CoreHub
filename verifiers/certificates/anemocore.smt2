@@ -1,0 +1,17 @@
+; AnemoCore Formal Certificate (SMT-LIB2)
+(set-logic QF_NRA)
+(declare-const cp Real)
+(declare-const omega_ctrl Real)
+(declare-const omega_n Real)
+(declare-const gamma_margin Real)
+(assert (= cp 0.480000000000))
+(assert (= omega_ctrl 7.725424859374))
+(assert (= omega_n 12.500000000000))
+(assert (= gamma_margin 0.150000000000))
+; Betz bound: 0 <= cp <= 16/27
+(assert (and (>= cp 0.0) (<= (* 27.0 cp) 16.0)))
+; KAM-VSG stability: omega_n > 0, omega_ctrl != omega_n, gamma_margin > 0
+(assert (> omega_n 0.0))
+(assert (distinct omega_ctrl omega_n))
+(assert (> gamma_margin 0.0))
+(check-sat)

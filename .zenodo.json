@@ -1,0 +1,23 @@
+{
+  "title": "CoreHub: Central Benchmark, Formal Verification & Documentation Portal for the *Core Ecosystem",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "description": "Central benchmark suite, Z3/Lean 4 formal verification runner, artifact renderer, and umbrella documentation portal for AnemoCore, AetioCore, StromaCore, and InvariaCore under *Core Standard v1.0. Supported by the European Union Erasmus+ CBHE project ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220).",
+  "creators": [
+    {
+      "name": "Chaihong, Chatchawich",
+      "affiliation": "Prince of Songkla University",
+      "orcid": "0009-0000-7379-5738"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "benchmarking",
+    "formal-verification",
+    "smt-lib2",
+    "lean4",
+    "rust",
+    "pyo3",
+    "eco-wind"
+  ]
+}

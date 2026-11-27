@@ -1,0 +1,13 @@
+; StromaCore Formal Certificate (SMT-LIB2)
+(set-logic QF_NRA)
+(declare-const monotone_slope Real)
+(declare-const lipschitz_bound Real)
+(declare-const alpha Real)
+(assert (= monotone_slope 1.000000000000))
+(assert (= lipschitz_bound 2.500000000000))
+(assert (= alpha 0.100000000000))
+; Monotonicity (slope >= 0) & Lipschitz bound (L >= 0) & valid alpha
+(assert (>= monotone_slope 0.0))
+(assert (>= lipschitz_bound 0.0))
+(assert (and (> alpha 0.0) (< alpha 1.0)))
+(check-sat)

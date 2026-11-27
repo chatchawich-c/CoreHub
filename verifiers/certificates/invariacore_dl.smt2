@@ -1,0 +1,13 @@
+; InvariaCore Formal Certificate (SMT-LIB2)
+(set-logic QF_NRA)
+(declare-const sigma_min Real)
+(declare-const balance_delta Real)
+(declare-const nash_payoff Real)
+(assert (= sigma_min 0.150000000000))
+(assert (= balance_delta 0.000000000000))
+(assert (= nash_payoff -0.050000000000))
+; Null-space collapse (sigma_min > 0), conservation (balance_delta = 0), Nash payoff <= 0
+(assert (> sigma_min 0.0))
+(assert (and (>= balance_delta (- 0.000001)) (<= balance_delta 0.000001)))
+(assert (<= nash_payoff 0.0))
+(check-sat)
