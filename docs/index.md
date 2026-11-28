@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/Zenodo-CoreHub%20v0.1.2-blue)](https://zenodo.org)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://chatchawich-c.github.io/CoreHub/)
-[![PyPI version](https://img.shields.io/pypi/v/corehub.svg)](https://pypi.org/project/corehub/)
+[![Ecosystem](https://img.shields.io/badge/PyPI-6%20*Core%20Packages-orange)](https://chatchawich-c.github.io/CoreHub/manual/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg)](https://github.com/chatchawich-c/CoreHub)
 
 ## Overview
@@ -11,8 +11,10 @@ Central benchmark suite, Z3/Lean 4 formal verification runner, and umbrella docu
 
 ## Installation
 
+`CoreHub` is a benchmark & documentation hub (not published as a standalone `corehub` PyPI package). Install the `*Core` ecosystem packages directly:
+
 ```bash
-pip install corehub
+pip install anemocore aetiocore-sem aetiocore-sem-dl stromacore invariacore invariacore-dl
 ```
 
 ## Documentation & Benchmarks
