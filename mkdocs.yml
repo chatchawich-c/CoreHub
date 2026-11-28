@@ -6,6 +6,7 @@ nav:
 - Home: index.md
 - Architecture: architecture.md
 - Formal Verification: verification.md
+- API Manual: manual.md
 - Benchmarks: benchmarks.md
 - ECO-WIND 66 Papers: papers.md
 - Datasets: datasets.md
