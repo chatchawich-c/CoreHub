@@ -101,8 +101,15 @@ fn kendall_tau_b(py: Python<'_>, x: Vec<f64>, y: Vec<f64>) -> f64 {
 }
 
 #[pyfunction]
-fn macro_f1_balanced_acc(py: Python<'_>, y_true: Vec<usize>, y_pred: Vec<usize>, n_classes: usize) -> (f64, f64) {
-    py.allow_threads(|| core_nonparam::eval_stats::macro_f1_balanced_acc(&y_true, &y_pred, n_classes))
+fn macro_f1_balanced_acc(
+    py: Python<'_>,
+    y_true: Vec<usize>,
+    y_pred: Vec<usize>,
+    n_classes: usize,
+) -> (f64, f64) {
+    py.allow_threads(|| {
+        core_nonparam::eval_stats::macro_f1_balanced_acc(&y_true, &y_pred, n_classes)
+    })
 }
 
 #[pymodule]

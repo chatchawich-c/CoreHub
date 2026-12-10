@@ -48,11 +48,17 @@ pub fn friedman_test(scores: &[Vec<f64>]) -> (f64, Vec<f64>) {
 
 /// Nemenyi Critical Difference (`alpha = 0.05` approximation using q_alpha table for `k = 2..10`).
 pub fn nemenyi_cd(k: usize, n: usize) -> f64 {
-    const Q05: [f64; 11] = [0.0, 0.0, 1.960, 2.343, 2.569, 2.728, 2.850, 2.949, 3.031, 3.102, 3.164];
+    const Q05: [f64; 11] = [
+        0.0, 0.0, 1.960, 2.343, 2.569, 2.728, 2.850, 2.949, 3.031, 3.102, 3.164,
+    ];
     if k < 2 || n == 0 {
         return 0.0;
     }
-    let q = if k <= 10 { Q05[k] } else { 3.164 + 0.05 * (k - 10) as f64 };
+    let q = if k <= 10 {
+        Q05[k]
+    } else {
+        3.164 + 0.05 * (k - 10) as f64
+    };
     q * ((k * (k + 1)) as f64 / (6.0 * n as f64)).sqrt()
 }
 
@@ -85,7 +91,9 @@ pub fn wilcoxon_signed_rank(x: &[f64], y: &[f64]) -> (f64, f64, f64) {
     let w = w_pos.min(w_neg);
     let mf = m as f64;
     let mu = mf * (mf + 1.0) * 0.25;
-    let sigma = (mf * (mf + 1.0) * (2.0 * mf + 1.0) / 24.0).sqrt().max(1e-12);
+    let sigma = (mf * (mf + 1.0) * (2.0 * mf + 1.0) / 24.0)
+        .sqrt()
+        .max(1e-12);
     let z = (w - mu) / sigma;
     let p = libm::erfc(z.abs() / core::f64::consts::SQRT_2).clamp(0.0, 1.0);
     (w, z, p)
@@ -127,7 +135,11 @@ pub fn mcnemar_test(a_correct: &[bool], b_correct: &[bool]) -> (f64, f64) {
         return (0.0, 1.0);
     }
     let diff = (b - c).abs() - 1.0;
-    let chi2 = if diff > 0.0 { (diff * diff) / (b + c) } else { 0.0 };
+    let chi2 = if diff > 0.0 {
+        (diff * diff) / (b + c)
+    } else {
+        0.0
+    };
     let p = libm::erfc((chi2 / 2.0).sqrt()).clamp(0.0, 1.0);
     (chi2, p)
 }
@@ -153,7 +165,11 @@ pub fn spearman_rho(x: &[f64], y: &[f64]) -> f64 {
         dy2 += b * b;
     }
     let denom = (dx2 * dy2).sqrt();
-    if denom <= 1e-15 { 0.0 } else { num / denom }
+    if denom <= 1e-15 {
+        0.0
+    } else {
+        num / denom
+    }
 }
 
 /// Kendall's tau-b rank correlation.
@@ -186,7 +202,11 @@ pub fn kendall_tau_b(x: &[f64], y: &[f64]) -> f64 {
         }
     }
     let denom = ((c + d + tx) * (c + d + ty)).sqrt();
-    if denom <= 1e-15 { 0.0 } else { (c - d) / denom }
+    if denom <= 1e-15 {
+        0.0
+    } else {
+        (c - d) / denom
+    }
 }
 
 /// Macro F1 and Balanced Accuracy for binary/multiclass labels.
@@ -214,7 +234,11 @@ pub fn macro_f1_balanced_acc(y_true: &[usize], y_pred: &[usize], n_classes: usiz
             active += 1;
             let rec = tp / (tp + fn_);
             let prec = if tp + fp > 0.0 { tp / (tp + fp) } else { 0.0 };
-            let f1 = if prec + rec > 0.0 { 2.0 * prec * rec / (prec + rec) } else { 0.0 };
+            let f1 = if prec + rec > 0.0 {
+                2.0 * prec * rec / (prec + rec)
+            } else {
+                0.0
+            };
             rec_sum += rec;
             f1_sum += f1;
         }

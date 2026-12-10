@@ -59,7 +59,11 @@ impl RankEProcess {
         // Check if all values are tied (zero variance -> no evidence against H0)
         if (vals[idx[n - 1]] - vals[idx[0]]).abs() <= 1e-12 {
             self.blocks_seen += 1;
-            return (self.wealth >= (1.0 / self.alpha.max(1e-12)), self.wealth, 1.0);
+            return (
+                self.wealth >= (1.0 / self.alpha.max(1e-12)),
+                self.wealth,
+                1.0,
+            );
         }
 
         // Compute average ranks (handling ties) and joint Wilcoxon (W) + Ansari-Bradley (A)
@@ -97,7 +101,8 @@ impl RankEProcess {
         let p_loc = libm::erfc(z_w / core::f64::consts::SQRT_2).clamp(1e-12, 1.0);
 
         let mean_a = m_f * (n_f + 2.0) * 0.25;
-        let var_a = (m_f * m_f * (n_f + 2.0) * (n_f - 2.0) / (48.0 * (n_f - 1.0).max(1.0))).max(1e-12);
+        let var_a =
+            (m_f * m_f * (n_f + 2.0) * (n_f - 2.0) / (48.0 * (n_f - 1.0).max(1.0))).max(1e-12);
         let z_a = libm::fabs(a_stat - mean_a) / libm::sqrt(var_a);
         let p_scale = libm::erfc(z_a / core::f64::consts::SQRT_2).clamp(1e-12, 1.0);
 
