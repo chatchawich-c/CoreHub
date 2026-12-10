@@ -138,6 +138,50 @@ def main() -> None:
     except (FileNotFoundError, OSError):
         pass
 
+
+    # Born-ACI-Step (fast Newton-Raphson inverse CDF vs 817.349 ms)
+    _, p50_aci, p99_aci, aci_out = measure_fit_infer_ms(
+        None,
+        lambda _: [stromacore.born_aci_step(8.0 + 0.05 * i, 0.1, 0.1, 0.05, 2.1, 8.5, [1.0]) for i in range(50)],
+        repeats=15,
+        warmup=3,
+    )
+    cov_born = sum(1 for r in aci_out if r[3]) / max(1, len(aci_out))
+    results.append({
+        "tier": "Tier I: Synthetic",
+        "suite": "Born-ACI-Step",
+        "engine": "StromaCore (Born-ACI)",
+        "fit_ms": 0.0,
+        "infer_p50_ms": round(p50_aci, 3),
+        "infer_p99_ms": round(p99_aci, 3),
+        "metric": f"Cov={cov_born:.2f}, PerStep={p50_aci/50.0:.4f}ms (vs 817.349ms)",
+    })
+
+    # FP-Spectral-Gap on ENTSO-E BZN|EE
+    try:
+        import pyarrow.parquet as pq
+        p_nord = ECO_WIND / "TalTech Estonia/Project/Nordpool Electricity Market/entsoe_all_prices_cleaned.parquet"
+        if p_nord.exists():
+            col = pq.read_table(p_nord, columns=["BZN|EE"]).slice(0, 3000).to_pandas()["BZN|EE"].dropna().to_numpy(dtype=float)
+            diffs = np.diff(col[:48]).tolist()
+            _, p50_fp, p99_fp, fp_out = measure_fit_infer_ms(
+                None,
+                lambda _: stromacore.fp_spectral_gap(diffs, 0.25, 0.1),
+                repeats=15,
+                warmup=3,
+            )
+            results.append({
+                "tier": "Tier II: Real-World",
+                "suite": "ENTSO-E-SpectralGap",
+                "engine": "StromaCore (FP-Gap)",
+                "fit_ms": 0.0,
+                "infer_p50_ms": round(p50_fp, 3),
+                "infer_p99_ms": round(p99_fp, 3),
+                "metric": f"DeltaE={fp_out[0]:.4f}, Tau={fp_out[1]:.2f}",
+            })
+    except (FileNotFoundError, OSError, KeyError):
+        pass
+
     save_metrics(
         "stromacore",
         {

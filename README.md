@@ -1,6 +1,6 @@
-# CoreHub `v0.1.2`
+# CoreHub `v0.1.3`
 
-[![DOI](https://img.shields.io/badge/Zenodo-CoreHub%20v0.1.2-blue)](https://zenodo.org)
+[![DOI](https://img.shields.io/badge/Zenodo-CoreHub%20v0.1.3-blue)](https://zenodo.org)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://chatchawich-c.github.io/CoreHub/)
 [![Ecosystem](https://img.shields.io/badge/PyPI-6%20*Core%20Packages-orange)](https://chatchawich-c.github.io/CoreHub/manual/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg)](https://github.com/chatchawich-c/CoreHub)

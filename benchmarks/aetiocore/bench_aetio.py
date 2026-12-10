@@ -142,6 +142,28 @@ def main() -> None:
     except (FileNotFoundError, OSError):
         pass
 
+
+    # Tier I: Chatterjee Scale-Free Rank Causal Discovery (monotone invariance)
+    rng_c = np.random.default_rng(SEED)
+    xc = rng_c.uniform(-1.0, 1.0, size=400)
+    yc = xc ** 2
+    _, p50_ch, p99_ch, (xi_raw, dxi, _, _) = measure_fit_infer_ms(
+        None,
+        lambda _: aetiocore_sem.rank_dependence_pair(xc.tolist(), yc.tolist()),
+        repeats=15,
+        warmup=3,
+    )
+    xi_trans, _, _, _ = aetiocore_sem.rank_dependence_pair(np.sinh(xc).tolist(), np.log(yc + 1.0).tolist())
+    results.append({
+        "tier": "Tier I: Synthetic",
+        "suite": "Chatterjee-Rank-DAG",
+        "engine": "AetioCore (Chatterjee-xi)",
+        "fit_ms": 0.0,
+        "infer_p50_ms": round(p50_ch, 3),
+        "infer_p99_ms": round(p99_ch, 3),
+        "metric": f"xi={xi_raw:.4f}, Delta_xi={dxi:.4f}, MonotoneErr={abs(xi_raw - xi_trans):.1e}",
+    })
+
     save_metrics(
         "aetiocore",
         {

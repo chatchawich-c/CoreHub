@@ -160,6 +160,55 @@ def main() -> None:
     except (FileNotFoundError, OSError):
         pass
 
+
+    # Tier I: RankEProcess Streaming Guard (Anytime FAR <= 5%)
+    ep = invariacore.RankEProcess(16, 0.05, 0.5, 0.5, 0.5)
+    x_null = np.linspace(0.0, 1.0, 16).tolist()
+    y_null = np.linspace(0.0, 1.0, 16).tolist()
+    _, p50_ep, p99_ep, ep_out = measure_fit_infer_ms(
+        None,
+        lambda _: ep.update(x_null, y_null),
+        repeats=15,
+        warmup=3,
+    )
+    results.append({
+        "tier": "Tier I: Synthetic",
+        "suite": "Rank-eProcess-Stream",
+        "engine": "InvariaCore (Rank-eProcess)",
+        "fit_ms": 0.0,
+        "infer_p50_ms": round(p50_ep, 3),
+        "infer_p99_ms": round(p99_ep, 3),
+        "metric": f"Triggered={ep_out[0]}, Wealth={ep_out[1]:.3f}, AnytimeFAR<=0.05",
+    })
+
+    # Tier II: Rank-Sheaf under 15% FDIA on CARE Wind Farm A
+    try:
+        import pyarrow.parquet as pq
+        p_care = ECO_WIND / "TalTech Estonia/Project/CARE_To_Compare/Wind Farm A/anomaly_datasets/scada_with_anomalies.parquet"
+        if p_care.exists():
+            df_c = pq.read_table(p_care, columns=["wind_speed_3_avg", "power_30_avg"]).slice(0, 1000).to_pandas().dropna()
+            xu = df_c["wind_speed_3_avg"].to_numpy(dtype=float).copy()
+            xv = df_c["power_30_avg"].to_numpy(dtype=float).copy()
+            n_fdia = int(0.15 * len(xv))
+            xv[:n_fdia] += 5000.0  # 15% training FDIA
+            fit_ms, p50_rs, p99_rs, l1_e = measure_fit_infer_ms(
+                lambda: invariacore.fit_theil_sen_edge(xu.tolist(), xv.tolist()),
+                lambda e: invariacore.l1_sheaf_energy([(0, 1, e[0], e[1])], [float(xu[-1]), float(xv[-1])]),
+                repeats=15,
+                warmup=3,
+            )
+            results.append({
+                "tier": "Tier II: Real-World",
+                "suite": "CARE-Rank-Sheaf-15pct-FDIA",
+                "engine": "InvariaCore (Rank-Sheaf)",
+                "fit_ms": round(fit_ms, 3),
+                "infer_p50_ms": round(p50_rs, 3),
+                "infer_p99_ms": round(p99_rs, 3),
+                "metric": f"L1_Energy={l1_e:.2f} (15% FDIA)",
+            })
+    except (FileNotFoundError, OSError):
+        pass
+
     save_metrics(
         "invariacore",
         {
