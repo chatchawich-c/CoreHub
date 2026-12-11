@@ -26,14 +26,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install mkdocs-material pymdown-extensions
-      - name: Sync ICSO (icso-core) docs if remote is available
+      - name: Sync ICSO-Core docs if remote is available
         run: |
-          if git clone --depth 1 --branch main https://github.com/chatchawich-c/icso-core.git /tmp/icso_docs_src 2>/dev/null; then
-            mkdir -p docs/spokes/icso-core
-            cp /tmp/icso_docs_src/docs/*.md docs/spokes/icso-core/
+          if git clone --depth 1 --branch main https://github.com/chatchawich-c/ICSO-Core.git /tmp/icso_docs_src 2>/dev/null; then
+            mkdir -p docs/spokes/ICSO-Core
+            cp /tmp/icso_docs_src/docs/*.md docs/spokes/ICSO-Core/
             rm -rf /tmp/icso_docs_src
           else
-            echo "Using committed docs/spokes/icso-core snapshot"
+            echo "Using committed docs/spokes/ICSO-Core snapshot"
           fi
       - name: Build documentation
         run: python -m mkdocs build --strict --site-dir site
