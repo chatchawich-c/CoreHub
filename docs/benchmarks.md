@@ -4,6 +4,11 @@ All benchmarks execute in isolated subprocesses (`Peak RSS <= 150.0 MiB`) with f
 
 --8<-- "artifacts/anemocore/summary_table.md"
 
+--8<-- "artifacts/anemocore/smarteole_physical_table.md"
+
+> **Throughput vs. Converged Physical Validation Note:** `bench_anemo.py` measures CI computational throughput (`MLUPS`) and step latency (`p50`/`p99`), whereas `validate_smarteole_wake_q1.py` runs `1,600` convective flush-through steps on a `96 x 48 x 40` domain (`12D x 6D x 5D`) with trilinear interpolation for converged out-of-sample physical accuracy.
+
+
 --8<-- "artifacts/aetiocore/summary_table.md"
 
 --8<-- "artifacts/stromacore/summary_table.md"
