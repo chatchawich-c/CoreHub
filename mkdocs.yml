@@ -10,6 +10,12 @@ nav:
 - Benchmarks: benchmarks.md
 - ECO-WIND 66 Papers: papers.md
 - Datasets: datasets.md
+- ICSO (icso-core):
+  - Overview: spokes/icso-core/index.md
+  - Q1 Paper Outline: spokes/icso-core/Q1_PAPER_OUTLINE.md
+  - Roadmap & Backlog: spokes/icso-core/ROADMAP_BACKLOG.md
+  - Release Checklist: spokes/icso-core/RELEASE_CHECKLIST.md
+  - Ecosystem Action Plan: spokes/icso-core/ECOSYSTEM_ACTION_PLAN.md
 theme:
   name: material
   palette:
