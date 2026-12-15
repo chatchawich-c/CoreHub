@@ -43,8 +43,8 @@ pub fn chatterjee_xi(x: &[f64], y: &[f64]) -> f64 {
     }
     let n_f = n as f64;
     let mut denom = 0.0;
-    for i in 0..n {
-        denom += l[i] * (n_f - l[i]);
+    for &li in l.iter().take(n) {
+        denom += li * (n_f - li);
     }
     if denom <= 1e-15 {
         return 0.0;

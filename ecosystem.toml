@@ -1,6 +1,6 @@
 [hub]
 name = "CoreHub"
-version = "0.1.0"
+version = "0.1.4"
 standard = "*Core Standard v1.0"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/chatchawich-c/CoreHub"

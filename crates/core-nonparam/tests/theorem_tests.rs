@@ -114,7 +114,7 @@ fn test_pw_ad_and_runs_and_tridiag() {
         12.0,
     );
     assert!(
-        a2.is_finite() && a2 >= 0.0 && a2 < 2.0,
+        a2.is_finite() && (0.0..2.0).contains(&a2),
         "Unexpected A2_PW={a2}"
     );
 

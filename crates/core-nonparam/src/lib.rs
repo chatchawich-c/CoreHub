@@ -3,6 +3,8 @@
 #[cfg(feature = "std")]
 extern crate std;
 
+pub mod entanglement_rank;
+pub mod logq_frame;
 pub mod rank_eprocess;
 pub mod tridiag_ops;
 

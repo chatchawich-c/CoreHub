@@ -1,0 +1,15 @@
+[package]
+name = "core-ops"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Pure-Rust #![no_std] (+ alloc opt-in) shared traits, special math (erfcx/Inverse Mills), SEM-PCA-Sheaf, and GSOR-Woodbury operators."
+
+[features]
+default = ["std"]
+alloc = []
+std = ["alloc"]
+
+[dependencies]
+libm = "0.2"
