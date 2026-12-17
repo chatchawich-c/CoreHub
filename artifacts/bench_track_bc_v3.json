@@ -1,0 +1,314 @@
+{
+  "seed": 42,
+  "track_b_signals": [
+    {
+      "dataset": "ottawa_healthy",
+      "source": "H-A-1.mat",
+      "n_samples": 16384,
+      "anemocore_modwt_db4": {
+        "p50_ms": 4.261263995431364,
+        "p99_ms": 7.0189689968538005,
+        "throughput_sps": 3844868.568942409
+      },
+      "anemocore_od_scsa_256": {
+        "p50_ms": 0.04212700150674209,
+        "p99_ms": 0.22411591882701024,
+        "throughput_sps": 6076862.602220318
+      },
+      "scipy_welch_rfft": {
+        "p50_ms": 3.8958610020927154,
+        "p99_ms": 12.482798318233106,
+        "throughput_sps": 4205488.84860089,
+        "parseval_rel_err": 1.1102230246251568e-16
+      },
+      "core_wavelet_lifting_int": "[RUST-ONLY: no PyO3 binding in anemocore 0.3.7]",
+      "peak_rss_mib": 368.0
+    },
+    {
+      "dataset": "ottawa_fault",
+      "source": "I-A-1.mat",
+      "n_samples": 16384,
+      "anemocore_modwt_db4": {
+        "p50_ms": 7.700738002313301,
+        "p99_ms": 15.348491504846606,
+        "throughput_sps": 2127588.2902493565
+      },
+      "anemocore_od_scsa_256": {
+        "p50_ms": 0.028952003049198538,
+        "p99_ms": 4.635827019665155,
+        "throughput_sps": 8842220.676924344
+      },
+      "scipy_welch_rfft": {
+        "p50_ms": 5.045778998464812,
+        "p99_ms": 9.925256955903023,
+        "throughput_sps": 3247070.473158825,
+        "parseval_rel_err": 0.0
+      },
+      "core_wavelet_lifting_int": "[RUST-ONLY: no PyO3 binding in anemocore 0.3.7]",
+      "peak_rss_mib": 368.0
+    },
+    {
+      "dataset": "floating_5mw",
+      "source": "EC1.mat:FC1_R",
+      "n_samples": 16384,
+      "anemocore_modwt_db4": {
+        "p50_ms": 4.829485995287541,
+        "p99_ms": 7.45682972134091,
+        "throughput_sps": 3392493.5316070872
+      },
+      "anemocore_od_scsa_256": {
+        "p50_ms": 0.028930000553373247,
+        "p99_ms": 0.056991480232682065,
+        "throughput_sps": 8848945.561812315
+      },
+      "scipy_welch_rfft": {
+        "p50_ms": 4.357652003818657,
+        "p99_ms": 9.238611757027682,
+        "throughput_sps": 3759822.947229959,
+        "parseval_rel_err": 0.0
+      },
+      "core_wavelet_lifting_int": "[RUST-ONLY: no PyO3 binding in anemocore 0.3.7]",
+      "peak_rss_mib": 368.0
+    },
+    {
+      "dataset": "mixed_fault",
+      "source": "BF_1200.csv",
+      "n_samples": 16384,
+      "anemocore_modwt_db4": {
+        "p50_ms": 5.188113995245658,
+        "p99_ms": 8.673824017605511,
+        "throughput_sps": 3157987.664691669
+      },
+      "anemocore_od_scsa_256": {
+        "p50_ms": 0.028959002520423383,
+        "p99_ms": 0.029969525203341618,
+        "throughput_sps": 8840083.487663485
+      },
+      "scipy_welch_rfft": {
+        "p50_ms": 3.1933549980749376,
+        "p99_ms": 4.617452737002168,
+        "throughput_sps": 5130654.127047205,
+        "parseval_rel_err": 0.0
+      },
+      "core_wavelet_lifting_int": "[RUST-ONLY: no PyO3 binding in anemocore 0.3.7]",
+      "peak_rss_mib": 368.0
+    },
+    {
+      "dataset": "multisensor_gearbox",
+      "source": "AN10.csv",
+      "n_samples": 16384,
+      "anemocore_modwt_db4": {
+        "p50_ms": 4.489997998462059,
+        "p99_ms": 10.16643183553242,
+        "throughput_sps": 3648999.399467872
+      },
+      "anemocore_od_scsa_256": {
+        "p50_ms": 0.028885995561722666,
+        "p99_ms": 0.029532024927902967,
+        "throughput_sps": 8862426.065703273
+      },
+      "scipy_welch_rfft": {
+        "p50_ms": 3.302076998807024,
+        "p99_ms": 5.709119424136588,
+        "throughput_sps": 4961725.606616448,
+        "parseval_rel_err": 2.2204460492503136e-16
+      },
+      "core_wavelet_lifting_int": "[RUST-ONLY: no PyO3 binding in anemocore 0.3.7]",
+      "peak_rss_mib": 368.0
+    },
+    {
+      "dataset": "tacholess_cmmno",
+      "source": "data_CMMNO2014.csv",
+      "n_samples": 16384,
+      "anemocore_modwt_db4": {
+        "p50_ms": 4.127617001358885,
+        "p99_ms": 11.096695636369985,
+        "throughput_sps": 3969360.5280252732
+      },
+      "anemocore_od_scsa_256": {
+        "p50_ms": 0.028774004022125155,
+        "p99_ms": 0.040101356280501925,
+        "throughput_sps": 8896919.587665113
+      },
+      "scipy_welch_rfft": {
+        "p50_ms": 3.405961993848905,
+        "p99_ms": 5.632061754440656,
+        "throughput_sps": 4810388.380607052,
+        "parseval_rel_err": 6.661338147750939e-16
+      },
+      "core_wavelet_lifting_int": "[RUST-ONLY: no PyO3 binding in anemocore 0.3.7]",
+      "peak_rss_mib": 368.0
+    }
+  ],
+  "track_c_sem": [
+    {
+      "dataset": "industry4_sem",
+      "n_rows": 350,
+      "n_cols": 8,
+      "pls_ms": 8.059448999119923,
+      "converged": true,
+      "dag_ms": 252.5519160044496,
+      "dag_split_jaccard": 0.0,
+      "peak_rss_mib": 368.0
+    },
+    {
+      "dataset": "role_playing_sem",
+      "n_rows": 279,
+      "n_cols": 10,
+      "pls_ms": 0.16930399578996003,
+      "converged": true,
+      "dag_ms": 248.44339900300838,
+      "dag_split_jaccard": 0.0,
+      "peak_rss_mib": 368.0
+    }
+  ],
+  "track_c_classification": [
+    {
+      "dataset": "cair_cvd_2025",
+      "n_rows": 1529,
+      "n_features": 14,
+      "meta": {
+        "pos_rate": 0.4761281883584042,
+        "target": "CVD Risk Level == HIGH"
+      },
+      "models": {
+        "xgboost_3_4_1": {
+          "auroc": 0.7099124809741248,
+          "logloss": 0.6285277605056763,
+          "fit_ms": 170.93731399654644
+        },
+        "lightgbm_4_7_0": {
+          "auroc": 0.7046803652968037,
+          "logloss": 0.6290531467582006,
+          "fit_ms": 194.3706239981111
+        },
+        "catboost_1_2_10": {
+          "auroc": 0.7205289193302893,
+          "logloss": 0.6145911880567747,
+          "fit_ms": 295.38373299874365
+        },
+        "sklearn_hist_gbdt": {
+          "auroc": 0.702796803652968,
+          "logloss": 0.6350539488250697,
+          "fit_ms": 270.6405119970441
+        },
+        "aetiocore_sem_and_invariacore": "[NOT-APPLICABLE: SEM/Physics-only, no binary classification head]"
+      },
+      "peak_rss_mib": 368.0
+    },
+    {
+      "dataset": "customer_churn",
+      "n_rows": 5878,
+      "n_features": 10,
+      "meta": {
+        "pos_rate": 0.4448792106158557,
+        "target": "ChurnLabel"
+      },
+      "models": {
+        "xgboost_3_4_1": {
+          "auroc": 0.9999934939461169,
+          "logloss": 0.008737914264202118,
+          "fit_ms": 102.73520699411165
+        },
+        "lightgbm_4_7_0": {
+          "auroc": 0.9998653246846192,
+          "logloss": 0.010142929335712127,
+          "fit_ms": 85.41291499568615
+        },
+        "catboost_1_2_10": {
+          "auroc": 0.9999349394611686,
+          "logloss": 0.014644731126593136,
+          "fit_ms": 141.2113379992661
+        },
+        "sklearn_hist_gbdt": {
+          "auroc": 0.9998445053121929,
+          "logloss": 0.010456684416930173,
+          "fit_ms": 201.04215900209965
+        },
+        "aetiocore_sem_and_invariacore": "[NOT-APPLICABLE: SEM/Physics-only, no binary classification head]"
+      },
+      "peak_rss_mib": 368.0
+    }
+  ],
+  "track_c_weo_audit": {
+    "Extended_WEO_MFPD_Outturns.xlsx": {
+      "non_empty_sample_rows": 29,
+      "first_non_empty_row": [
+        "",
+        "",
+        "",
+        "",
+        "2016",
+        "",
+        "",
+        "43382"
+      ],
+      "sample_years_col0": []
+    },
+    "Extended_WEO_MFPD_Forecasts.xlsx": {
+      "non_empty_sample_rows": 29,
+      "first_non_empty_row": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "38974",
+        "2006",
+        "2"
+      ],
+      "sample_years_col0": []
+    }
+  },
+  "followup_checks": {
+    "customer_churn_10_features": [
+      "Recency",
+      "Frequency",
+      "Monetary",
+      "AvgOrderValue",
+      "TotalItems",
+      "UniqueProducts",
+      "TotalOrders",
+      "CustomerLifespanDays",
+      "AvgQuantityPerOrder",
+      "AvgPricePerItem"
+    ],
+    "customer_churn_top5_xgb_importance": [
+      [
+        "Recency",
+        0.7380223274230957
+      ],
+      [
+        "Frequency",
+        0.2384745478630066
+      ],
+      [
+        "Monetary",
+        0.008208632469177246
+      ],
+      [
+        "CustomerLifespanDays",
+        0.0063294535502791405
+      ],
+      [
+        "UniqueProducts",
+        0.003085887525230646
+      ]
+    ],
+    "sem_edge_counts": {
+      "industry4_sem": {
+        "full_edges": 0,
+        "half_a_edges": 0,
+        "half_b_edges": 0,
+        "split_jaccard": 0.0
+      },
+      "role_playing_sem": {
+        "full_edges": 0,
+        "half_a_edges": 0,
+        "half_b_edges": 0,
+        "split_jaccard": 0.0
+      }
+    },
+    "track_b_isolated_anemocore_numpy_rss_mib": 32.3359375
+  }
+}
