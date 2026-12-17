@@ -1,0 +1,18 @@
+[package]
+name = "core-wavelet"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Pure-Rust #![no_std] Zero-BLAS lifting, scattering, sheaf wavelets, WSST2, multifractal leaders, shearlets, and MODWT (Papers 113-120)."
+
+[features]
+default = ["std"]
+alloc = ["core-ops/alloc"]
+std = ["alloc", "core-ops/std", "core-nonparam/std"]
+cfd3d = []
+
+[dependencies]
+core-nonparam = { path = "../core-nonparam", default-features = false }
+core-ops = { path = "../core-ops", default-features = false }
+libm = "0.2"

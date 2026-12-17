@@ -8,7 +8,7 @@ fn average_ranks(vals: &[f64]) -> Vec<f64> {
     let mut i = 0;
     while i < n {
         let mut j = i + 1;
-        while j < n && (vals[order[j]] - vals[order[i]]).abs() <= 1e-12 {
+        while j < n && libm::fabs(vals[order[j]] - vals[order[i]]) <= 1e-12 {
             j += 1;
         }
         let avg = 0.5 * ((i + 1) as f64 + j as f64);
@@ -59,7 +59,7 @@ pub fn nemenyi_cd(k: usize, n: usize) -> f64 {
     } else {
         3.164 + 0.05 * (k - 10) as f64
     };
-    q * ((k * (k + 1)) as f64 / (6.0 * n as f64)).sqrt()
+    q * libm::sqrt((k * (k + 1)) as f64 / (6.0 * n as f64))
 }
 
 /// Wilcoxon signed-rank test (paired `x`, `y`). Returns `(w_stat, z_score, two_sided_p)`.
@@ -69,8 +69,9 @@ pub fn wilcoxon_signed_rank(x: &[f64], y: &[f64]) -> (f64, f64, f64) {
     let mut signs = Vec::new();
     for i in 0..n {
         let d = x[i] - y[i];
-        if d.abs() > 1e-12 {
-            diffs.push(d.abs());
+        let abs_d = libm::fabs(d);
+        if abs_d > 1e-12 {
+            diffs.push(abs_d);
             signs.push(if d > 0.0 { 1.0 } else { -1.0 });
         }
     }
@@ -91,11 +92,9 @@ pub fn wilcoxon_signed_rank(x: &[f64], y: &[f64]) -> (f64, f64, f64) {
     let w = w_pos.min(w_neg);
     let mf = m as f64;
     let mu = mf * (mf + 1.0) * 0.25;
-    let sigma = (mf * (mf + 1.0) * (2.0 * mf + 1.0) / 24.0)
-        .sqrt()
-        .max(1e-12);
+    let sigma = libm::sqrt(mf * (mf + 1.0) * (2.0 * mf + 1.0) / 24.0).max(1e-12);
     let z = (w - mu) / sigma;
-    let p = libm::erfc(z.abs() / core::f64::consts::SQRT_2).clamp(0.0, 1.0);
+    let p = libm::erfc(libm::fabs(z) / core::f64::consts::SQRT_2).clamp(0.0, 1.0);
     (w, z, p)
 }
 
@@ -112,9 +111,9 @@ pub fn mann_whitney_u_auc(y_true: &[u8], y_score: &[f64]) -> (f64, f64, f64) {
     let u1 = r_pos - (n_pos * (n_pos + 1)) as f64 * 0.5;
     let auc = u1 / (n_pos * n_neg) as f64;
     let mu = (n_pos * n_neg) as f64 * 0.5;
-    let sigma = ((n_pos * n_neg * (n + 1)) as f64 / 12.0).sqrt().max(1e-12);
+    let sigma = libm::sqrt((n_pos * n_neg * (n + 1)) as f64 / 12.0).max(1e-12);
     let z = (u1 - mu) / sigma;
-    let p = libm::erfc(z.abs() / core::f64::consts::SQRT_2).clamp(0.0, 1.0);
+    let p = libm::erfc(libm::fabs(z) / core::f64::consts::SQRT_2).clamp(0.0, 1.0);
     (u1, auc, p)
 }
 
@@ -134,13 +133,13 @@ pub fn mcnemar_test(a_correct: &[bool], b_correct: &[bool]) -> (f64, f64) {
     if b + c <= 1e-12 {
         return (0.0, 1.0);
     }
-    let diff = (b - c).abs() - 1.0;
+    let diff = libm::fabs(b - c) - 1.0;
     let chi2 = if diff > 0.0 {
         (diff * diff) / (b + c)
     } else {
         0.0
     };
-    let p = libm::erfc((chi2 / 2.0).sqrt()).clamp(0.0, 1.0);
+    let p = libm::erfc(libm::sqrt(chi2 / 2.0)).clamp(0.0, 1.0);
     (chi2, p)
 }
 
@@ -164,7 +163,7 @@ pub fn spearman_rho(x: &[f64], y: &[f64]) -> f64 {
         dx2 += a * a;
         dy2 += b * b;
     }
-    let denom = (dx2 * dy2).sqrt();
+    let denom = libm::sqrt(dx2 * dy2);
     if denom <= 1e-15 {
         0.0
     } else {
@@ -186,8 +185,8 @@ pub fn kendall_tau_b(x: &[f64], y: &[f64]) -> f64 {
         for j in (i + 1)..n {
             let sx = x[i] - x[j];
             let sy = y[i] - y[j];
-            let ux = sx.abs() <= 1e-12;
-            let uy = sy.abs() <= 1e-12;
+            let ux = libm::fabs(sx) <= 1e-12;
+            let uy = libm::fabs(sy) <= 1e-12;
             if ux && uy {
                 continue;
             } else if ux {
@@ -201,7 +200,7 @@ pub fn kendall_tau_b(x: &[f64], y: &[f64]) -> f64 {
             }
         }
     }
-    let denom = ((c + d + tx) * (c + d + ty)).sqrt();
+    let denom = libm::sqrt((c + d + tx) * (c + d + ty));
     if denom <= 1e-15 {
         0.0
     } else {

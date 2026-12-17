@@ -8,9 +8,14 @@
 #[cfg(feature = "alloc")]
 extern crate alloc;
 
+pub mod fisher_arrhenius;
 pub mod gsor_sheaf;
 pub mod math_special;
+pub mod mfg_arrhenius_bid;
+pub mod ot_fleet_arrh;
 pub mod sem_pca_sheaf;
+pub mod thermo_speed_limit;
+pub mod tropical_arrhenius;
 
 /// Error variants for shared `#![no_std]` matrix-free & numerical kernels.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -57,4 +62,13 @@ pub trait DiscreteGradientPhOp {
         z_next: &mut [f64],
         scratch: &mut [f64],
     ) -> Result<(), CoreOpsError>;
+}
+
+/// Pure-slice `#![no_std]` view of a sheaf CSR Laplacian operator.
+pub trait SheafCsrView {
+    fn n_nodes(&self) -> usize;
+    fn row_ptr(&self) -> &[usize];
+    fn col_idx(&self) -> &[usize];
+    fn edge_weights(&self) -> &[f64];
+    fn matvec_laplacian(&self, x: &[f64], out: &mut [f64]) -> Result<(), CoreOpsError>;
 }

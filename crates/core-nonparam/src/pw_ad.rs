@@ -23,12 +23,13 @@ pub fn runs_test(missing_mask: &[bool]) -> (f64, f64, usize) {
     let n1f = n1 as f64;
     let mu = 1.0 + (2.0 * n0f * n1f) / nf;
     let var = (2.0 * n0f * n1f * (2.0 * n0f * n1f - nf)) / (nf * nf * (nf - 1.0)).max(1e-12);
-    let z = (runs as f64 - mu) / var.sqrt().max(1e-12);
-    let p = libm::erfc(z.abs() / core::f64::consts::SQRT_2).clamp(0.0, 1.0);
+    let z = (runs as f64 - mu) / libm::sqrt(var).max(1e-12);
+    let p = libm::erfc(libm::fabs(z) / core::f64::consts::SQRT_2).clamp(0.0, 1.0);
     (z, p, runs)
 }
 
 /// 8-point Gauss-Legendre nodes and weights on `[-1, 1]`.
+#[cfg(feature = "std")]
 const GL_NODES: [f64; 8] = [
     -0.9602898564975363,
     -0.7966664774136267,
@@ -39,6 +40,7 @@ const GL_NODES: [f64; 8] = [
     0.7966664774136267,
     0.9602898564975363,
 ];
+#[cfg(feature = "std")]
 const GL_WEIGHTS: [f64; 8] = [
     0.1012285362903763,
     0.2223810344533745,
@@ -52,6 +54,7 @@ const GL_WEIGHTS: [f64; 8] = [
 
 /// Stage 2: Power-Weighted Anderson-Darling statistic `A^2_PW` over `[v_in, v_rated]`
 /// using piecewise 8-point Gauss-Legendre quadrature.
+#[cfg(feature = "std")]
 pub fn power_weighted_ad<F, P>(
     samples: &[f64],
     cdf: F,

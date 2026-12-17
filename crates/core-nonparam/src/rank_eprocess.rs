@@ -57,7 +57,7 @@ impl RankEProcess {
         }
 
         // Check if all values are tied (zero variance -> no evidence against H0)
-        if (vals[idx[n - 1]] - vals[idx[0]]).abs() <= 1e-12 {
+        if libm::fabs(vals[idx[n - 1]] - vals[idx[0]]) <= 1e-12 {
             self.blocks_seen += 1;
             return (
                 self.wealth >= (1.0 / self.alpha.max(1e-12)),
@@ -71,7 +71,7 @@ impl RankEProcess {
         let mut i = 0;
         while i < n {
             let mut j = i + 1;
-            while j < n && (vals[idx[j]] - vals[idx[i]]).abs() <= 1e-12 {
+            while j < n && libm::fabs(vals[idx[j]] - vals[idx[i]]) <= 1e-12 {
                 j += 1;
             }
             let avg_rank = 0.5 * ((i + 1) as f64 + j as f64);
@@ -115,5 +115,12 @@ impl RankEProcess {
         self.blocks_seen += 1;
         let alarm = self.wealth >= (1.0 / self.alpha.max(1e-12));
         (alarm, self.wealth, e_val)
+    }
+
+    /// Compute per-round log-wealth increment `ln((1 - gamma) + gamma * e_val)` for CertifiedLogEProcess.
+    #[inline]
+    pub fn log_wealth_increment(&self, e_val: f64) -> f64 {
+        let factor = ((1.0 - self.gamma) + self.gamma * e_val).max(1e-15);
+        libm::log(factor)
     }
 }
