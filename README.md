@@ -21,7 +21,7 @@ pip install anemocore aetiocore-sem aetiocore-sem-dl stromacore invariacore inva
 
 - **Central Benchmark Portal:** [https://chatchawich-c.github.io/CoreHub/benchmarks/](https://chatchawich-c.github.io/CoreHub/benchmarks/)
 - **Dataset Catalog (with DOIs):** [https://chatchawich-c.github.io/CoreHub/datasets/](https://chatchawich-c.github.io/CoreHub/datasets/)
-- **Zenodo Archive:** Concept DOI `10.5281/zenodo.25091770` (latest archived version on Zenodo: `v0.1.3` — `10.5281/zenodo.25091771`; `v0.1.5` `[PENDING / Received on Zenodo]`)
+- **Zenodo Archive:** Concept DOI `10.5281/zenodo.25091770` | Latest Version (`v0.1.5`): `10.5281/zenodo.25329874`
 
 ## Funding Attribution
 
