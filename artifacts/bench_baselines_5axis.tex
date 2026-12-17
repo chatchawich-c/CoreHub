@@ -1,0 +1,65 @@
+\begin{table}[t]
+\centering
+\caption{5-Axis Q1 Industrial Benchmark (SEED=42, Isolated Subprocesses).}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Model & MAE & RMSE & CRPS & IPCW & FDIA20 & p50(ms) & RSS(MiB) \\
+\midrule
+real:smarteole & star\_core\_icso & 0.7879 & 1.0673 & 0.5854 & 0.8373 & 0.8077 & 0.474 & 74.20 \\
+real:smarteole & xgboost\_3\_4\_1 & 0.7589 & 1.0408 & 0.5705 & 0.8086 & 0.7702 & 0.538 & 183.55 \\
+real:smarteole & lightgbm\_4\_7\_0 & 0.7588 & 1.0397 & 0.5661 & 0.8100 & 0.7626 & 1.182 & 184.78 \\
+real:smarteole & catboost\_1\_2\_10 & 0.7638 & 1.0426 & 0.5615 & 0.8204 & 0.7663 & 0.621 & 139.09 \\
+real:smarteole & sklearn\_hist\_gbdt & 0.7538 & 1.0325 & 0.5602 & 0.8039 & 0.7592 & 0.833 & 189.62 \\
+real:smarteole & patchtst\_style [STYLE-APPROX] & 0.8003 & 1.0647 & 0.5798 & 0.8445 & 0.8027 & 0.005 & 71.91 \\
+real:smarteole & anomaly\_transformer\_style [STYLE-APPROX] & 0.8003 & 1.0647 & 0.5798 & 0.8445 & 0.8027 & 0.003 & 71.05 \\
+real:smarteole & mamba\_ssm\_style [STYLE-APPROX] & 0.7965 & 1.0597 & 0.5759 & 0.8429 & 0.8027 & 0.021 & 71.46 \\
+real:smarteole & saits\_bert\_imputer [STYLE-APPROX] & 0.8003 & 1.0647 & 0.5798 & 0.8445 & 0.8027 & 0.003 & 71.56 \\
+real:kelmarsh & star\_core\_icso & 0.0704 & 0.1150 & 0.0578 & 0.0703 & 0.4858 & 0.500 & 83.52 \\
+real:kelmarsh & xgboost\_3\_4\_1 & 0.0110 & 0.0471 & 0.0102 & 0.0117 & 0.0110 & 0.507 & 188.96 \\
+real:kelmarsh & lightgbm\_4\_7\_0 & 0.0102 & 0.0226 & 0.0150 & 0.0101 & 0.0101 & 1.115 & 190.88 \\
+real:kelmarsh & catboost\_1\_2\_10 & 0.0103 & 0.0195 & 0.0150 & 0.0104 & 0.0123 & 0.624 & 144.32 \\
+real:kelmarsh & sklearn\_hist\_gbdt & 0.0113 & 0.0292 & 0.0139 & 0.0115 & 0.0111 & 0.810 & 194.32 \\
+real:kelmarsh & patchtst\_style [STYLE-APPROX] & 0.3126 & 0.5119 & 0.2536 & 0.3116 & 0.3136 & 0.003 & 66.66 \\
+real:kelmarsh & anomaly\_transformer\_style [STYLE-APPROX] & 0.3126 & 0.5119 & 0.2536 & 0.3116 & 0.3136 & 0.003 & 66.89 \\
+real:kelmarsh & mamba\_ssm\_style [STYLE-APPROX] & 0.3090 & 0.4972 & 0.2501 & 0.3086 & 0.3135 & 0.021 & 70.49 \\
+real:kelmarsh & saits\_bert\_imputer [STYLE-APPROX] & 0.3126 & 0.5119 & 0.2536 & 0.3116 & 0.3136 & 0.003 & 66.49 \\
+real:penmanshiel & star\_core\_icso & 0.5051 & 0.6488 & 0.3716 & 0.5270 & 1.0586 & 0.429 & 83.47 \\
+real:penmanshiel & xgboost\_3\_4\_1 & 0.5762 & 0.7237 & 0.4400 & 0.6039 & 1.1264 & 0.530 & 190.99 \\
+real:penmanshiel & lightgbm\_4\_7\_0 & 0.5557 & 0.6968 & 0.4151 & 0.5858 & 1.0550 & 1.176 & 192.49 \\
+real:penmanshiel & catboost\_1\_2\_10 & 0.5282 & 0.6698 & 0.3831 & 0.5572 & 0.6261 & 0.590 & 145.96 \\
+real:penmanshiel & sklearn\_hist\_gbdt & 0.5552 & 0.6981 & 0.4144 & 0.5846 & 1.0129 & 1.284 & 196.44 \\
+real:penmanshiel & patchtst\_style [STYLE-APPROX] & 0.4615 & 0.5771 & 0.3277 & 0.4768 & 1.1845 & 0.003 & 66.49 \\
+real:penmanshiel & anomaly\_transformer\_style [STYLE-APPROX] & 0.4615 & 0.5771 & 0.3277 & 0.4768 & 1.1845 & 0.005 & 67.08 \\
+real:penmanshiel & mamba\_ssm\_style [STYLE-APPROX] & 0.4552 & 0.5711 & 0.3243 & 0.4712 & 1.1833 & 0.037 & 74.16 \\
+real:penmanshiel & saits\_bert\_imputer [STYLE-APPROX] & 0.4615 & 0.5771 & 0.3277 & 0.4768 & 1.1845 & 0.003 & 66.52 \\
+real:edp & star\_core\_icso & 0.8632 & 0.9725 & 0.5788 & 0.8994 & 0.8697 & 0.436 & 79.03 \\
+real:edp & xgboost\_3\_4\_1 & 0.8439 & 0.9640 & 0.5763 & 0.8861 & 0.8439 & 0.665 & 192.32 \\
+real:edp & lightgbm\_4\_7\_0 & 0.8501 & 0.9692 & 0.5753 & 0.8892 & 0.8501 & 1.159 & 193.54 \\
+real:edp & catboost\_1\_2\_10 & 0.8691 & 0.9779 & 0.5789 & 0.9130 & 0.8691 & 0.582 & 144.93 \\
+real:edp & sklearn\_hist\_gbdt & 0.8490 & 0.9664 & 0.5734 & 0.8879 & 0.8490 & 0.945 & 197.43 \\
+real:edp & patchtst\_style [STYLE-APPROX] & 0.6811 & 0.7767 & 0.4533 & 0.7152 & 0.6811 & 0.003 & 72.96 \\
+real:edp & anomaly\_transformer\_style [STYLE-APPROX] & 0.6811 & 0.7767 & 0.4533 & 0.7152 & 0.6811 & 0.003 & 73.97 \\
+real:edp & mamba\_ssm\_style [STYLE-APPROX] & 0.6800 & 0.7741 & 0.4520 & 0.7144 & 0.6810 & 0.021 & 70.14 \\
+real:edp & saits\_bert\_imputer [STYLE-APPROX] & 0.6811 & 0.7767 & 0.4533 & 0.7152 & 0.6811 & 0.003 & 69.86 \\
+real:red\_basis\_2026 & star\_core\_icso & 0.1113 & 0.1372 & 0.1048 & 0.1104 & 0.1910 & 0.458 & 72.02 \\
+real:red\_basis\_2026 & xgboost\_3\_4\_1 & 0.1859 & 0.3062 & 0.1803 & 0.2016 & 0.1859 & 0.678 & 177.25 \\
+real:red\_basis\_2026 & lightgbm\_4\_7\_0 & 0.2450 & 0.4050 & 0.2365 & 0.2669 & 0.2450 & 1.106 & 178.59 \\
+real:red\_basis\_2026 & catboost\_1\_2\_10 & 0.3699 & 0.4604 & 0.3465 & 0.3939 & 0.3699 & 0.593 & 132.69 \\
+real:red\_basis\_2026 & sklearn\_hist\_gbdt & 0.2481 & 0.3991 & 0.2378 & 0.2692 & 0.2481 & 0.878 & 183.54 \\
+real:red\_basis\_2026 & patchtst\_style [STYLE-APPROX] & 0.0001 & 0.0001 & 0.0000 & 0.0001 & 0.0001 & 0.003 & 83.44 \\
+real:red\_basis\_2026 & anomaly\_transformer\_style [STYLE-APPROX] & 0.0001 & 0.0001 & 0.0000 & 0.0001 & 0.0001 & 0.003 & 74.52 \\
+real:red\_basis\_2026 & mamba\_ssm\_style [STYLE-APPROX] & 0.3150 & 0.3607 & 0.3150 & 0.3153 & 0.0003 & 0.024 & 77.52 \\
+real:red\_basis\_2026 & saits\_bert\_imputer [STYLE-APPROX] & 0.0001 & 0.0001 & 0.0000 & 0.0001 & 0.0001 & 0.003 & 75.24 \\
+synthetic\_seed42 & star\_core\_icso & 0.1304 & 0.1629 & 0.0937 & 0.1298 & 0.5798 & 0.407 & 31.79 \\
+synthetic\_seed42 & xgboost\_3\_4\_1 & 0.1758 & 0.2287 & 0.1319 & 0.1800 & 0.5288 & 0.492 & 143.49 \\
+synthetic\_seed42 & lightgbm\_4\_7\_0 & 0.1772 & 0.2327 & 0.1301 & 0.1817 & 0.4739 & 1.032 & 145.08 \\
+synthetic\_seed42 & catboost\_1\_2\_10 & 0.1854 & 0.2487 & 0.1339 & 0.1906 & 0.4682 & 0.597 & 117.07 \\
+synthetic\_seed42 & sklearn\_hist\_gbdt & 0.1773 & 0.2334 & 0.1305 & 0.1811 & 0.4588 & 0.775 & 149.35 \\
+synthetic\_seed42 & patchtst\_style [STYLE-APPROX] & 0.1376 & 0.1800 & 0.0992 & 0.1378 & 0.9216 & 0.003 & 29.11 \\
+synthetic\_seed42 & anomaly\_transformer\_style [STYLE-APPROX] & 0.1376 & 0.1800 & 0.0992 & 0.1378 & 0.9216 & 0.003 & 29.11 \\
+synthetic\_seed42 & mamba\_ssm\_style [STYLE-APPROX] & 0.2323 & 0.2926 & 0.1763 & 0.2385 & 0.9216 & 0.021 & 29.07 \\
+synthetic\_seed42 & saits\_bert\_imputer [STYLE-APPROX] & 0.1376 & 0.1800 & 0.0992 & 0.1378 & 0.9216 & 0.002 & 29.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% NOT_INSTALLED: ngboost, torch, PatchTST (official PyTorch), Anomaly Transformer (official PyTorch), SAITS / pypots (official PyTorch), Mamba-2 / mamba-ssm (official CUDA/PyTorch)
