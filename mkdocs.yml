@@ -13,7 +13,6 @@ nav:
 - Technical Report: report/technical-report.md
 - ICSO-Core:
   - Overview: spokes/ICSO-Core/index.md
-  - Q1 Paper Outline: spokes/ICSO-Core/Q1_PAPER_OUTLINE.md
   - Roadmap & Backlog: spokes/ICSO-Core/ROADMAP_BACKLOG.md
   - Release Checklist: spokes/ICSO-Core/RELEASE_CHECKLIST.md
   - Ecosystem Action Plan: spokes/ICSO-Core/ECOSYSTEM_ACTION_PLAN.md
@@ -48,5 +47,8 @@ markdown_extensions:
 - pymdownx.inlinehilite
 - pymdownx.superfences
 - pymdownx.snippets
+extra_javascript:
+- javascripts/mathjax.js
+- https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 copyright: 'Copyright &copy; 2026 Chatchawich Chaihong (ORCID: 0009-0000-7379-5738)
   &mdash; EU Erasmus+ CBHE ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220)'
