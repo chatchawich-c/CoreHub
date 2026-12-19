@@ -48,6 +48,7 @@
  - [7.4 การวิเคราะห์ข้อจำกัดและ Threats to Validity (8 ประเด็น)](#74-การวเคราะหขอจำกดและ-threats-to-validity-8-ประเดน)
  - [7.5 ผลการทวนสอบโปรโตคอลรอบ v2 (Split-Conformal, Online ACI, MAD Pre-filter และ Matched `StromaRegressor`)](#75-ผลการทวนสอบโปรโตคอลรอบ-v2-split-conformal-online-aci-mad-pre-filter-และ-matched-stromaregressor)
  - [7.6 ผลการทวนสอบข้าม 22 ฐานข้อมูล (รอบ v3, `SEED = 42`) และ Track B/C](#76-ผลการทวนสอบขาม-22-ฐานขอมล-รอบ-v3-seed-42-และ-track-bc)
+ - [7.7 ผลการทวนสอบ Thermal Normal Behavior Model (NBM) ในหน่วยอุณหภูมิจริง (`°C`, `CoreHub ecc3fe4`)](#77-ผลการทวนสอบ-thermal-normal-behavior-model-nbm-ในหนวยอณหภมจรง-c-corehub-ecc3fe4)
 - [บทที่ 8: แผนงานต่อเนื่อง `[WIP]` และ `[PLANNED]` (แผนต่อยอดระยะถัดไป)](#section)
  - [8.1 งานวิศวกรรมระยะสั้น (Short-Term Engineering Backlog)](#81-งานวศวกรรมระยะสน-short-term-engineering-backlog)
  - [8.2 ส่วนเสริม Workstation & Edge AI (`[DESIGN / PLANNED]`)](#82-สวนเสรม-workstation-edge-ai-design-planned)
@@ -368,7 +369,9 @@ $$k_{\text{Arrh}}(T) = A \exp\!\left(-\frac{E_a}{R T}\right), \qquad f(t) = c (t
  - `inv_cdf53_fwd_cdf53`: การผันกลับได้แบบ 0-bit (`invCdf53Step p u (fwdCdf53Step p u s d) = (s, d)`)
  - `overflow_bound_step` และ `overflow_bound_nonneg`: ขอบเขต $2^J \cdot B$
 
-> **หมายเหตุข้อจำกัดการทวนสอบเชิงรูปนัย:** จากการตรวจ `grep` ยืนยันว่าไฟล์ `.lean` ทั้งหมดมี **`0 sorry` และ `0 custom axiom`** อย่างไรก็ตาม เครื่องทดสอบปัจจุบันยังไม่ได้ติดตั้ง Lean 4 toolchain จึง **ยังไม่ได้รัน `lake build`** (สถานะปัจจุบันเป็น static spec audit เท่านั้น)
+> **ผลทวนสอบเชิงรูปนัยจริง (`leanprover/lean4:v4.37.1`, Lake `5.0.0`, `ICSO-Core 8d2d213`):** รัน `lake build` สำเร็จครบ **`7 jobs`** (`0 errors`, **`0 sorry`**, **`0 admit`**, **`0 custom axiom`**; ปักเวอร์ชันใน `lean-toolchain` และตั้ง `srcDir := ".."` ใน `lakefile.lean`) และตรวจ `#print axioms` ทั้ง 5 ทฤษฎีบทหลักดังนี้:
+> - `ville_type1_error_bound`, `certified_log_e_soundness`, `tightened_projection_safety` -> `[propext, Classical.choice, Quot.sound]`
+> - `inv_cdf53_fwd_cdf53`, `overflow_bound_step` -> `[propext]` *(ไม่มี `sorryAx` หรือ axiom ภายนอก)*
 
 ---
 
@@ -549,7 +552,7 @@ $$\frac{\partial \mathcal{R}_{\text{smooth}}}{\partial c_m} = (2m+1)c_m - \sqrt{
 3. **ช่องว่าง Clean MAE บน `kelmarsh` (`0.0704` vs `0.0102–0.0113`):** เกิดจากความต่างของ hyperparameter/regularization และ quantile-binning ของ `StromaRegressor` เทียบกับ GBDT
 4. **ไม่มี Wheel `macos-arm64` (`aarch64`) ในรอบ Release นี้:** คิว `macos-latest` บน GitHub Actions timeout 15 นาที จึงแยกเป็น job `build-wheels-macos-arm64` (`continue-on-error: true`)
 5. **`CoreHub v0.1.5` เผยแพร่สมบูรณ์ทั้งบน GitHub และ Zenodo (`HTTP 200`, `draft=False`, `2026-12-17T11:26:18Z`):** ได้รับ Zenodo Version DOI `10.5281/zenodo.25329874` คู่กับ Concept DOI `10.5281/zenodo.25091770` (`main fa8d3db`)
-6. **Lean 4 (`lean4/ICSO/`) ยังไม่ได้รัน `lake build`:** เครื่องทดสอบไม่มี Lean 4 toolchain จึงเป็นการตรวจแบบ static spec audit (`0 sorry` / `0 custom axiom`)
+6. **Lean 4 (`lean4/ICSO/`) ผ่านการทวนสอบจริงแล้ว (`ICSO-Core 8d2d213`):** คอมไพล์ `lake build` บน `leanprover/lean4:v4.37.1` (Lake `5.0.0`) สำเร็จ (`7 jobs`, `0 sorry`, `0 admit`, `0 custom axiom`; `VilleAndSafety.lean` ใช้เฉพาะ `[propext, Classical.choice, Quot.sound]` และ `IntegerLifting.lean` ใช้เฉพาะ `[propext]`)
 7. **Python Bindings ยังไม่ครบทุกโมดูล และ RSS ของ `icso-ai` test runner:** มี 16 โมดูลใน `_bridge.py` ที่ยังใช้ `python_fallback` และโปรเซสทดสอบรวมหลายไลบรารีใช้ `206.26 MiB` (ต่างจาก single-engine Pure-Rust `31.79–83.52 MiB`)
 8. **`[STYLE-APPROX]` ไม่ใช่ PyTorch จริง:** ตัวแทนเชิงสถิติ NumPy 4 ตัวใช้สำหรับเปรียบเทียบเชิงโครงสร้างเท่านั้น ขณะที่ `ngboost`, `torch`, `PatchTST`, `Anomaly Transformer`, `SAITS`, `Mamba-2` ยัง `[NOT INSTALLED]`
 
@@ -656,6 +659,44 @@ $$\frac{\partial \mathcal{R}_{\text{smooth}}}{\partial c_m} = (2m+1)c_m - \sqrt{
 - **Track C — SEM (`aetiocore_sem 0.1.8`):** `industry4_sem` (`N=350`, `8` cols) `fit_pls_f64 = 8.06 ms` (`converged=True`), `discover_rank_dag = 252.55 ms` (`0` edges, `split Jaccard = 0.0`); `role_playing_sem` (`N=279`, `10` cols) `fit_pls_f64 = 0.17 ms` (`converged=True`), `discover_rank_dag = 248.44 ms` (`0` edges, `split Jaccard = 0.0`)
 - **Track C — Tabular Classification:** `cair_cvd_2025` (`N=1,529`, `pos_rate=0.476`): `CatBoost` AUROC **`0.7205`** (`LogLoss=0.6146`), `XGBoost` `0.7099`, `LightGBM` `0.7047`, `HistGBDT` `0.7028`; `customer_churn` (`N=5,878`, `10` cols): ได้ AUROC `0.99984–0.99999` โดยมี **`Recency` importance = `0.7380`** (บ่งชี้ว่า `ChurnLabel` นิยามจากเกณฑ์ `Recency` โดยตรง); `aetiocore_sem` & `invariacore` เป็น `[NOT-APPLICABLE: SEM/Physics-only]`
 - **`Extended IMF WEO` (`.xlsx`):** มี 3 ชีต (`Outturns`, `Variables`, `ReadMe`, `181,878` แถว) โดยแถวแรกว่างและแถวที่ 2 เริ่มด้วยตัวเลขโดยตรง ติดสถานะ **`[DEFERRED: multi-sheet panel schema]`**
+
+---
+
+## 7.7 ผลการทวนสอบ Thermal Normal Behavior Model (NBM) ในหน่วยอุณหภูมิจริง (`°C`, `CoreHub ecc3fe4`)
+จากผลการรัน `CoreHub/benchmarks/bench_thermal_nbm_v3.py` (`CoreHub/artifacts/bench_thermal_nbm_v3.json`, `SEED = 42`, `28` isolated subprocesses) แบบ Chronological Walk-Forward (`Train 50% / Cal 20% / Test 30%`, `n = 8,000` แถวปกติต่อชุด, single-turbine causal lags `t-1, t-2, t-6`, ไม่ shuffle ข้ามเวลา):
+- **สรุปผลเทียบเกณฑ์ `MAE <= 2.0 °C`:** ทุกโมเดลทั้ง **28/28** การทดลองผ่านเกณฑ์ (`PASS`) โดย **`star_core_icso_matched`** (Pure Rust, **`33.02–33.43 MiB` RSS** เล็กกว่า GBDT ~4–4.5×) ชนะอันดับ #1 ด้าน MAE บน 3 จาก 4 ชุดข้อมูล (`DB4_Penmanshiel`: `0.6855 °C`, `DB5_LaHauteBorne`: `0.8948 °C`, `CARE_v6_WFA_0`: `0.4840 °C`) และห่างจาก `sklearn_hist_gbdt` เพียง `0.0007 °C` บน `DB3_Kelmarsh` (`0.6255` vs `0.6248 °C`)
+- **ข้อสังเกต `Anytime FAR` & Regime Shift (`DB5_LaHauteBorne`):** บน `DB3_Kelmarsh` (`star_core_icso_matched`) และ `DB4_Penmanshiel` (`star_core_icso`, `star_core_icso_matched`) ได้ `FAR = 0.0000` ขณะที่ GBDT ทั้ง 4 ตัวบน `DB4_Penmanshiel` ได้ `0.7196–0.8037`; ส่วน **`DB5_LaHauteBorne` (`R80711`)** ทุกโมเดลได้ `FAR = 0.9746–0.9904` เนื่องจาก **regime/distribution shift ระหว่างช่วง `Train/Cal` กับ `Test`** (ประเด็น non-stationary calibration) แม้ `Cov95_RollACI (W=120)` ยังคงเกาะเป้าหมายที่ `0.9492–0.9500`
+
+| Dataset | Model | Clean MAE (°C) | RMSE (°C) | Q95 Err (°C) | Max Err (°C) | `MAE<=2°C` | `Cov95_RollACI` | `MPIW95` (°C) | `Anytime FAR` | Peak RSS (MiB) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `DB3_Kelmarsh` | `star_core_icso` | 0.7034 | 1.3888 | 1.8638 | 24.0779 | **PASS** | 0.9500 | 5.9177 | 0.0004 | 33.41 |
+| `DB3_Kelmarsh` | `star_core_icso_matched` | 0.6255 | 1.3932 | 1.6940 | 27.7725 | **PASS** | 0.9500 | 5.4840 | 0.0000 | 33.38 |
+| `DB3_Kelmarsh` | `xgboost` | 0.7220 | 1.6530 | 2.2545 | 36.0274 | **PASS** | 0.9496 | 6.2272 | 0.0000 | 147.51 |
+| `DB3_Kelmarsh` | `lightgbm` | 0.6362 | 1.3150 | 1.7621 | 30.2425 | **PASS** | 0.9500 | 4.6731 | 0.0000 | 147.02 |
+| `DB3_Kelmarsh` | `catboost` | 0.7093 | 1.3857 | 1.7715 | 29.4887 | **PASS** | 0.9496 | 5.2592 | 0.0004 | 122.13 |
+| `DB3_Kelmarsh` | `sklearn_hist_gbdt` | 0.6248 | 1.3320 | 1.7414 | 31.3231 | **PASS** | 0.9496 | 4.8963 | 0.0000 | 151.27 |
+| `DB3_Kelmarsh` | `linear_ridge_l2_1e2` | 1.0104 | 1.7053 | 2.6247 | 22.5708 | **PASS** | 0.9492 | 7.1096 | 0.0000 | 31.27 |
+| `DB4_Penmanshiel` | `star_core_icso` | 0.7341 | 1.2919 | 2.0550 | 12.9108 | **PASS** | 0.9492 | 4.9894 | 0.0000 | 33.39 |
+| `DB4_Penmanshiel` | `star_core_icso_matched` | 0.6855 | 1.1828 | 1.9626 | 11.4628 | **PASS** | 0.9496 | 4.7188 | 0.0000 | 33.36 |
+| `DB4_Penmanshiel` | `xgboost` | 0.8439 | 1.5343 | 1.9216 | 17.2167 | **PASS** | 0.9492 | 5.6157 | 0.7196 | 146.57 |
+| `DB4_Penmanshiel` | `lightgbm` | 0.8148 | 1.3865 | 1.9854 | 14.8462 | **PASS** | 0.9492 | 5.1475 | 0.7283 | 146.97 |
+| `DB4_Penmanshiel` | `catboost` | 0.9516 | 1.5390 | 2.1179 | 17.4593 | **PASS** | 0.9492 | 5.6734 | 0.8037 | 121.86 |
+| `DB4_Penmanshiel` | `sklearn_hist_gbdt` | 0.8422 | 1.4216 | 1.9544 | 15.6040 | **PASS** | 0.9496 | 5.2456 | 0.7229 | 151.41 |
+| `DB4_Penmanshiel` | `linear_ridge_l2_1e2` | 1.2151 | 1.7177 | 3.0320 | 10.9055 | **PASS** | 0.9496 | 6.7304 | 0.0000 | 31.30 |
+| `DB5_LaHauteBorne` | `star_core_icso` | 0.8961 | 1.1251 | 2.2810 | 4.3357 | **PASS** | 0.9496 | 4.6388 | 0.9875 | 33.37 |
+| `DB5_LaHauteBorne` | `star_core_icso_matched` | 0.8948 | 1.1247 | 2.2597 | 5.3116 | **PASS** | 0.9492 | 4.8502 | 0.9904 | 33.43 |
+| `DB5_LaHauteBorne` | `xgboost` | 0.9161 | 1.1722 | 2.2926 | 7.5724 | **PASS** | 0.9500 | 5.0108 | 0.9888 | 145.87 |
+| `DB5_LaHauteBorne` | `lightgbm` | 0.9150 | 1.1666 | 2.2773 | 7.4218 | **PASS** | 0.9500 | 4.9291 | 0.9875 | 146.85 |
+| `DB5_LaHauteBorne` | `catboost` | 0.9798 | 1.2254 | 2.4073 | 6.0668 | **PASS** | 0.9496 | 4.8325 | 0.9808 | 121.70 |
+| `DB5_LaHauteBorne` | `sklearn_hist_gbdt` | 0.9196 | 1.1701 | 2.3322 | 6.4456 | **PASS** | 0.9500 | 4.8443 | 0.9883 | 151.40 |
+| `DB5_LaHauteBorne` | `linear_ridge_l2_1e2` | 1.1169 | 1.3732 | 2.6979 | 5.8230 | **PASS** | 0.9496 | 5.2631 | 0.9746 | 31.33 |
+| `CARE_v6_WFA_0` | `star_core_icso` | 0.5053 | 0.8333 | 1.5000 | 10.0704 | **PASS** | 0.9508 | 3.6839 | 0.0671 | 32.93 |
+| `CARE_v6_WFA_0` | `star_core_icso_matched` | 0.4840 | 0.7979 | 1.3789 | 11.5166 | **PASS** | 0.9508 | 3.4874 | 0.0621 | 33.02 |
+| `CARE_v6_WFA_0` | `xgboost` | 0.5097 | 0.7572 | 1.4001 | 6.4330 | **PASS** | 0.9508 | 3.2487 | 0.0892 | 145.34 |
+| `CARE_v6_WFA_0` | `lightgbm` | 0.5300 | 0.8703 | 1.3382 | 13.7701 | **PASS** | 0.9504 | 3.1842 | 0.0013 | 145.74 |
+| `CARE_v6_WFA_0` | `catboost` | 0.5100 | 0.8471 | 1.3315 | 11.6602 | **PASS** | 0.9500 | 3.0792 | 0.0112 | 119.56 |
+| `CARE_v6_WFA_0` | `sklearn_hist_gbdt` | 0.5292 | 0.8724 | 1.3202 | 13.8308 | **PASS** | 0.9504 | 3.1874 | 0.0000 | 150.55 |
+| `CARE_v6_WFA_0` | `linear_ridge_l2_1e2` | 0.6504 | 1.0881 | 1.5854 | 15.1386 | **PASS** | 0.9517 | 4.4656 | 0.0004 | 30.50 |
 
 ---
 
