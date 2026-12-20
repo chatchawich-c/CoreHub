@@ -49,6 +49,7 @@
  - [7.5 ผลการทวนสอบโปรโตคอลรอบ v2 (Split-Conformal, Online ACI, MAD Pre-filter และ Matched `StromaRegressor`)](#75-ผลการทวนสอบโปรโตคอลรอบ-v2-split-conformal-online-aci-mad-pre-filter-และ-matched-stromaregressor)
  - [7.6 ผลการทวนสอบข้าม 22 ฐานข้อมูล (รอบ v3, `SEED = 42`) และ Track B/C](#76-ผลการทวนสอบขาม-22-ฐานขอมล-รอบ-v3-seed-42-และ-track-bc)
  - [7.7 ผลการทวนสอบ Thermal Normal Behavior Model (NBM) ในหน่วยอุณหภูมิจริง (`°C`, `CoreHub ecc3fe4`)](#77-ผลการทวนสอบ-thermal-normal-behavior-model-nbm-ในหนวยอณหภมจรง-c-corehub-ecc3fe4)
+ - [7.8 การทวนสอบ Born-PMM Imputation และผลกระทบต่อ Jensen Correction (`CoreHub 7dc502f`)](#78-การทวนสอบ-born-pmm-imputation-และผลกระทบตอ-jensen-correction-corehub-7dc502f)
 - [บทที่ 8: แผนงานต่อเนื่อง `[WIP]` และ `[PLANNED]` (แผนต่อยอดระยะถัดไป)](#section)
  - [8.1 งานวิศวกรรมระยะสั้น (Short-Term Engineering Backlog)](#81-งานวศวกรรมระยะสน-short-term-engineering-backlog)
  - [8.2 ส่วนเสริม Workstation & Edge AI (`[DESIGN / PLANNED]`)](#82-สวนเสรม-workstation-edge-ai-design-planned)
@@ -697,6 +698,21 @@ $$\frac{\partial \mathcal{R}_{\text{smooth}}}{\partial c_m} = (2m+1)c_m - \sqrt{
 | `CARE_v6_WFA_0` | `catboost` | 0.5100 | 0.8471 | 1.3315 | 11.6602 | **PASS** | 0.9500 | 3.0792 | 0.0112 | 119.56 |
 | `CARE_v6_WFA_0` | `sklearn_hist_gbdt` | 0.5292 | 0.8724 | 1.3202 | 13.8308 | **PASS** | 0.9504 | 3.1874 | 0.0000 | 150.55 |
 | `CARE_v6_WFA_0` | `linear_ridge_l2_1e2` | 0.6504 | 1.0881 | 1.5854 | 15.1386 | **PASS** | 0.9517 | 4.4656 | 0.0004 | 30.50 |
+
+---
+
+## 7.8 การทวนสอบ Born-PMM Imputation และผลกระทบต่อ Jensen Correction (`CoreHub 7dc502f`)
+การเติมค่าหายแบบ deterministic (เช่น linear interpolation หรือ point regression) กดความแปรปรวนเฉพาะช่วงที่ขาดหายให้เข้าใกล้ศูนย์ ทำให้เกิดการประเมิน Arrhenius cumulative thermal damage (CTD) ต่ำกว่าความเป็นจริง แม้จะใช้ตัวแก้ความโค้งของฟังก์ชันความเสียหายแล้วก็ตาม โมดูล `core-nonparam` (`missing_mech.rs`, `#![no_std]` Zero-Heap, fail-closed `Err("empty_donor_pool")`, `14/14` tests passed) จึงเพิ่มโหมด `born_hermite_sample` เพื่อรักษา variance ratio และลด CTD bias บนข้อมูล SCADA (`SEED = 42`, `bench_imputation_jensen.py`, `48` แถว)
+
+| ชุดข้อมูล / กลไก | Missing % | `deterministic_linear` (`var_ratio` / `CTD_bias`) | `born_hermite_sample` (`var_ratio` / `CTD_bias`) | หมายเหตุ |
+| :--- | :---: | :---: | :---: | :--- |
+| `DB4_Penmanshiel` (`mar`) | `29.00%` | `0.9647` / `-2.807%` | **`0.9951` / `+0.021%`** | ใกล้สมดุลทั้ง variance และ CTD |
+| `DB5_LaHauteBorne` (`mar`) | `29.45%` | `0.9575` / `-1.675%` | **`1.0023` / `-0.080%`** | ลด bias ได้เกือบทั้งหมด |
+| `synthetic_seed42` (`block_mnar`) | `15.35%` | `0.9371` / `-4.214%` | `0.9728` / `-2.007%` | ลด bias ได้ ~ครึ่งหนึ่ง |
+| `DB3_Kelmarsh` (`block_mnar`) | `18.50%` | `0.9948` / `+0.380%` | `1.0450` / `-3.824%` | ยังมี bias ลบ (unobserved regime shift) |
+| `DB5_LaHauteBorne` (`block_mnar`) | `19.85%` | `0.9883` / `+0.216%` | `0.9742` / `-2.938%` | ยังมี bias ลบ (unobserved regime shift) |
+
+> **ขอบเขตและข้อจำกัด:** `born_hermite_sample` ลด Jensen underestimation ได้ชัดเจนบน `MAR` และ `synthetic_seed42` (`block_mnar`) แต่ยังไม่สามารถขจัด bias ลบจาก unobserved regime shift (`DB3_Kelmarsh`, `DB5_LaHauteBorne` under `block_mnar`) ได้ทั้งหมด การใช้งานจริงจึงควรแนบ missingness indicator และ mask-aware conditioning เพิ่มเติม (พร้อมรองรับการทดสอบ Tensor Equivariance `bench_tensor_equivariance.py`: `3/3` passed)
 
 ---
 
