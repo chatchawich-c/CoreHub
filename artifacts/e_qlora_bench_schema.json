@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "eq-lora-v1-seed42-template",
+  "seed": 42,
+  "status": "TEMPLATE_ONLY_NO_MEASURED_GPU_RUN",
+  "hardware": {
+    "gpu_name": "RTX_3060_12GB",
+    "vram_budget_mib": 12288
+  },
+  "config": {
+    "method": "e_qlora_joint",
+    "baselines": [
+      "lora_fp16_ref",
+      "qlora_uniform_nf4",
+      "qlora_uniform_int8",
+      "elo_rank_only_nf4",
+      "e_qlora_joint"
+    ],
+    "layer_allocations": [
+      {
+        "layer": "attn.q_proj",
+        "rank": 16,
+        "bits": "fp8",
+        "s2_proxy": null,
+        "q_err_bound": null
+      }
+    ]
+  },
+  "metrics": {
+    "peak_vram_mib": null,
+    "per_token_ms": null,
+    "eval_loss": null,
+    "delta_vs_uniform_nf4": null
+  }
+}

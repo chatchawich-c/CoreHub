@@ -11,6 +11,10 @@ nav:
 - ECO-WIND Paper: papers.md
 - Datasets: datasets.md
 - Technical Report: report/technical-report.md
+- Specs:
+  - Born-PMM & Jensen Contract: specs/born_pmm_jensen_contract.md
+  - E-QLoRA Audit Schema: specs/e_qlora_audit_schema.md
+  - Grazing Tail Probing: specs/grazing_tail_probing.md
 - ICSO-Core:
   - Overview: spokes/ICSO-Core/index.md
   - Roadmap & Backlog: spokes/ICSO-Core/ROADMAP_BACKLOG.md
