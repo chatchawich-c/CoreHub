@@ -72,7 +72,7 @@
 # รายงานทางเทคนิคฉบับสมบูรณ์: ระบบนิเวศ Pure-Rust `*Core` / `ICSO-Core` และส่วนขยาย Layer 3 (`icso-ai` / `icso-dl-rust`)
 
 **โครงการ:** EU Erasmus+ CBHE **ECO-WIND** (Grant No. `ERASMUS-EDU-2025-CBHE-101177220`)  
-**สถานะข้อมูล:** ณ วันที่ 17 ธันวาคม 2569 | **Seed มาตรฐาน:** `SEED = 42` | **สัญญาอนุญาต:** Dual License `MIT OR Apache-2.0`  
+**สถานะข้อมูล:** ณ วันที่ 20 ธันวาคม 2569 | **Seed มาตรฐาน:** `SEED = 42` | **สัญญาอนุญาต:** Dual License `MIT OR Apache-2.0`  
 *Developed for the Pure-Rust `*Core` / `ICSO-Core` scientific ecosystem (EU Erasmus+ CBHE ECO-WIND, Grant No. ERASMUS-EDU-2025-CBHE-101177220).*
 
 ---
@@ -107,12 +107,12 @@ Across 54 isolated 5-axis benchmark runs (`SMARTEOLE`, `Kelmarsh`, `Penmanshiel`
 ## ตารางแม่บท: สถานะ Repositories, Tag Commit vs `main HEAD`, Assets, ขนาด Wheel และ Zenodo DOIs (9 คลัง)
 | Layer | Repository | Version / Tag | Tag Commit | `main HEAD` | GitHub Release & Assets | ขนาด Wheel (`macosx_10_12_x86_64`) | Zenodo Version DOI | Zenodo Concept DOI |
 | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :---: | :---: |
-| **Layer 0** | `CoreHub` | `0.1.5` (`v0.1.5`) | `3d0e146` | `fa8d3db` *(หลัง `76fd1c6`)* | `HTTP 200` (`draft=False`, `2026-12-17T11:26:18Z`) | — | `10.5281/zenodo.25329874` | `10.5281/zenodo.25091770` |
+| **Layer 0** | `CoreHub` | `0.1.5` (`v0.1.5`) | `3d0e146` | `dcff352` *(หลัง `b02b856`, `7dc502f`)* | `HTTP 200` (`draft=False`, `2026-12-17T11:26:18Z`) | — | `10.5281/zenodo.25329874` | `10.5281/zenodo.25091770` |
 | **Layer 1** | `AnemoCore` | `0.3.7` (`v0.3.7`) | `e8ce580` | `a8ce43e` | `HTTP 200` (`4` assets) | `0.5829 MiB` | `10.5281/zenodo.25317517` | `10.5281/zenodo.24495519` |
 | **Layer 1** | `StromaCore` | `0.1.4` (`v0.1.4`) | `a103c4d` | `394bc3f` | `HTTP 200` (`3` assets) | `0.2860 MiB` | `10.5281/zenodo.25317518` | `10.5281/zenodo.24572198` |
-| **Layer 1** | `InvariaCore` | `0.2.4` (`v0.2.4`) | `a93043e` | `ec8f06c` | `HTTP 200` (`6` assets) | `0.2527 MiB` | `10.5281/zenodo.25324669` | `10.5281/zenodo.24570186` |
+| **Layer 1** | `InvariaCore` | `0.2.4` (`v0.2.4`) | `a93043e` | `09639b8` | `HTTP 200` (`6` assets) | `0.2527 MiB` | `10.5281/zenodo.25324669` | `10.5281/zenodo.24570186` |
 | **Layer 1** | `AetioCore` | `0.1.8` (`v0.1.8`) | `51ac257` | `9415519` | `HTTP 200` (`6` assets) | `0.6382 MiB` | `10.5281/zenodo.25318158` | `10.5281/zenodo.24568458` |
-| **Layer 2** | `ICSO-Core` | `0.1.4` (`v0.1.4`) | `2cb354c` | `94b571a` | `HTTP 200` (`4` assets) + PyPI `0.1.4` (`200 OK`) | `0.2307 MiB` | `10.5281/zenodo.25323564` | `10.5281/zenodo.25149707` |
+| **Layer 2** | `ICSO-Core` | `0.1.4` (`v0.1.4`) | `2cb354c` | `a023363` *(หลัง `8d2d213`)* | `HTTP 200` (`4` assets) + PyPI `0.1.4` (`200 OK`) | `0.2307 MiB` | `10.5281/zenodo.25323564` | `10.5281/zenodo.25149707` |
 | **Portal** | `ecowind-benchmarks` | `v0.1.0` | — | `67f7714` | Benchmark & dataset portal | — | — | — |
 | **Layer 3 (Py)** | `icso-ai` | `0.1.0` | — | `61e0c9b` *(local)* | `local git init` แล้ว (`61e0c9b`; ยังไม่มี remote/CI) | — | — | — |
 | **Layer 3 (Rust)** | `icso-dl-rust` | `0.1.0` | — | `84a69cb` *(local)* | `local git init` แล้ว (`84a69cb`; ยังไม่มี remote/CI) | — | — | — |
@@ -191,7 +191,7 @@ Across 54 isolated 5-axis benchmark runs (`SMARTEOLE`, `Kelmarsh`, `Penmanshiel`
 ---
 
 ## 3.1 ภาพรวม Workspace `CoreHub v0.1.5`
-`CoreHub` (`v0.1.5`, tag `3d0e146`, `main fa8d3db` (หลัง v1 `c91f67c`, v2 `53cab06`, v3 `76fd1c6`)) ทำหน้าที่เป็น Layer-0 Primitives, Benchmark Suite และ Umbrella Documentation Portal ประกอบด้วย 5 Workspace Crates ได้แก่ `core-nonparam`, `core-ops`, `core-wavelet`, `core-verify`, และ `corehub-py`
+`CoreHub` (`v0.1.5`, tag `3d0e146`, `main dcff352` (หลัง v1 `c91f67c`, v2 `53cab06`, v3 `76fd1c6`, `7dc502f`, `b02b856`)) ทำหน้าที่เป็น Layer-0 Primitives, Benchmark Suite และ Umbrella Documentation Portal ประกอบด้วย 5 Workspace Crates ได้แก่ `core-nonparam`, `core-ops`, `core-wavelet`, `core-verify`, และ `corehub-py`
 
 ## 3.2 Crate `core-nonparam` (`#![no_std]`, Zero-Heap)
 `core-nonparam` รวมตัวประมาณค่าสถิติไร้พารามิเตอร์และการตรวจจับความผิดปกติที่ทำงานได้โดยไม่พึ่งพา Heap (`--no-default-features` ใช้ `libm`):
@@ -203,7 +203,7 @@ Across 54 isolated 5-axis benchmark runs (`SMARTEOLE`, `Kelmarsh`, `Penmanshiel`
  - `logq_frame.rs`: เฟรม $\ln_q$ สำหรับการแยกสเกลพลังงานและสเปกตรัม
  - `entanglement_rank.rs`: การจัดอันดับความเกี่ยวพันเชิงสเปกตรัมสำหรับ Rank-Adaptive Learning
  - `thermal_logq.rs` & `thermo_entangle.rs`: ขอบเขตเชิงเทอร์โมไดนามิกส์บน Log-$q$ และ Entanglement
- - `missing_mech.rs`: ตัวจำแนกกลไกข้อมูลสูญหาย (MCAR/MAR/MNAR) และความน่าจะเป็นสังเกตการณ์
+ - `missing_mech.rs`: ตัวจำแนกกลไกข้อมูลสูญหาย (MCAR/MAR/MNAR), `ImputationMode` (`born_hermite_sample`, fail-closed `Err("empty_donor_pool")`), `estimate_edge_tilt_gamma`, และ `gap_duration_tilted_born_pmm` (`MAX_CAND = 64`, log-sum-exp stabilized tilting, fallback `gamma = 0` เมื่อ `sigma1_sq <= 1e-12`)
  - ร่วมกับโมดูลฐานเดิม: `eval_stats.rs`, `pw_ad.rs` (Anderson-Darling / Runs Test), และ `tridiag_ops.rs`
 
 ## 3.3 Crate `core-ops` (`#![no_std]` + `alloc` opt-in)
@@ -715,7 +715,7 @@ $$\frac{\partial \mathcal{R}_{\text{smooth}}}{\partial c_m} = (2m+1)c_m - \sqrt{
 | `DB4_Penmanshiel` (`block_mnar`) | `18.50%` | `1.0203` / `-2.381%` | **`0.9758` / `-1.353%` / `0.9973`** | `0.9549` / `-2.038%` / `0.9986` | `born_hermite_sample` เสถียรกว่า |
 | `DB5_LaHauteBorne` (`block_mnar`) | `19.85%` | `0.9883` / `+0.216%` | `0.9742` / `-2.938%` / `1.0000` | **`0.9592` / `-1.544%` / `1.0000`** | ลด bias เกือบครึ่งหนึ่ง (~`47.4%`) |
 
-> **ขอบเขตและข้อจำกัด:** `gap_tilted_born_pmm` ลด Jensen underestimation และปรับปรุง `cov_Q95` ได้เด่นชัดบน `block_mnar` ที่มีการเปลี่ยนผ่านระดับสัญญาณบริเวณขอบช่องว่าง (`DB3_Kelmarsh`: `-3.824%` → `-0.535%`, `DB5_LaHauteBorne`: `-2.938%` → `-1.544%`) อย่างไรก็ตาม บน `MAR` แบบ stationary (`DB4_Penmanshiel`, `DB5_LaHauteBorne`) และ `block_mnar` ที่ไม่มี edge-jump สอดคล้อง (`synthetic_seed42`, `DB4_Penmanshiel`) โหมด `born_hermite_sample` แบบไม่ tilt ยังคงให้ bias ต่ำกว่า การใช้งานจริงจึงควรเปิดใช้ tilting แบบมีเงื่อนไขร่วมกับ missingness indicator และเกณฑ์ตรวจ edge drift (พร้อมรองรับการทดสอบ Tensor Equivariance `bench_tensor_equivariance.py`: `3/3` passed)
+> **ขอบเขตและข้อจำกัด (Adaptive Routing Policy):** `gap_tilted_born_pmm` ลด Jensen underestimation และปรับปรุง `cov_Q95` ได้เด่นชัดบน `block_mnar` ที่มีการเปลี่ยนผ่านระดับสัญญาณบริเวณขอบช่องว่าง (`DB3_Kelmarsh`: `-3.824%` → `-0.535%`, `DB5_LaHauteBorne`: `-2.938%` → `-1.544%`) อย่างไรก็ตาม บน `MAR` แบบ stationary (`DB4_Penmanshiel`, `DB5_LaHauteBorne`) และ `block_mnar` ที่ไม่มี edge-jump สอดคล้อง (`synthetic_seed42`, `DB4_Penmanshiel`) โหมด `born_hermite_sample` แบบไม่ tilt ยังคงรักษา `var_ratio` และ `CTD_bias` ได้ดีกว่า ดังนั้นในการใช้งานจริงควรใช้ **Adaptive Routing Policy** ตาม regime/edge-jump detector แทนการแทนที่ `born_hermite_sample` ทั้งหมด (พร้อมแนบ missingness indicator และรองรับ `bench_tensor_equivariance.py`: `3/3` passed)
 
 ---
 
@@ -733,7 +733,7 @@ $$\frac{\partial \mathcal{R}_{\text{smooth}}}{\partial c_m} = (2m+1)c_m - \sqrt{
 3. **โปรโตคอล Benchmark รอบ `v3` (ดำเนินการแล้วใน `CoreHub 76fd1c6`) และงานต่อยอดถัดไป (`[PLANNED]`):**
  - **ดำเนินการแล้วใน `v3`:** ทวนสอบข้าม `22` ฐานข้อมูล (`19` independent + `3` `[SITE-OVERLAP]`, คัดออก `3` ชุด), แยก ablation `max_oblique_nnz=0` vs `online_rls=False`, ใช้ Rolling MAD (`W=120`) และ `RollACI` (`W=120, gamma=0.02`) แก้ non-stationary shift, คำนวณ `rankdata(method='average')` และ Clean 6-Model Friedman/Nemenyi, พร้อมเพิ่ม Track B (CMS Vibration) และ Track C (SEM + Classification + WEO Audit)
  - **งานค้างระยะถัดไป (`[PLANNED]`):** วัดเวลา **single-row unbatched PLC call** แยกจาก batch 720 แถว, ออกแบบ **adaptive/regime-aware MAD** สำหรับลมกระโชก (ลด `flag_rate_clean=0.275` บน `penmanshiel`), ทดสอบโหมด **streaming `online_rls`** รายแถว, ปรับ robust target clipping สำหรับข้อมูล heavy-tailed (`oil_params`), และผูก `stromacore.born_aci_step` เข้ากับ `BornHermiteHead` โดยตรง
-4. **ติดตั้ง Lean 4 Toolchain และรัน `lake build`:** ทวนสอบ `VilleAndSafety.lean` และ `IntegerLifting.lean` ด้วยตัวคอมไพล์จริงจากเดิมที่ตรวจด้วย `grep` (`0 sorry` / `0 custom axiom`)
+4. **ติดตั้ง Lean 4 Toolchain และรัน `lake build` (`[COMPLETED]`):** ทวนสอบ `VilleAndSafety.lean` และ `IntegerLifting.lean` แบบ standalone บน `leanprover/lean4:v4.37.1` (Lake `5.0.0`, ไร้ Mathlib) ผ่านครบทั้ง 5 ทฤษฎีบท (`ICSO-Core 8d2d213`, `0 sorry`, `0 custom axiom`)
 5. **Cross-Compile `aarch64-apple-darwin` บน `macos-15-intel`:** เพิ่ม target Apple Silicon ใน `build-wheels` เพื่อผลิต wheel `arm64` โดยไม่ต้องรอคิว `macos-latest` timeout 15 นาที
 6. **เปิดใช้งาน CI/Release สำหรับ `icso-ai/` (`61e0c9b`) และ `icso-dl-rust/` (`84a69cb`):** ผูก `git remote`, กำหนด CI path filters และ Release workflow แยกจาก 6 คลังหลัก
 
@@ -764,12 +764,12 @@ $$\frac{\partial \mathcal{R}_{\text{smooth}}}{\partial c_m} = (2m+1)c_m - \sqrt{
 ---
 
 ## หมวดที่ 1 — Repositories, Release Artifacts, PyPI และ Zenodo DOIs (9 คลัง)
-1. **CoreHub (`v0.1.5`):** Tag `3d0e146` / `main fa8d3db` (ต่อจาก v1 `c91f67c`, v2 `53cab06`, v3 `76fd1c6`) — GitHub Release `v0.1.5` (`HTTP 200`, `draft=False`, `2026-12-17T11:26:18Z`), Concept DOI `10.5281/zenodo.25091770`, Version DOI `v0.1.5`: `10.5281/zenodo.25329874`.
+1. **CoreHub (`v0.1.5`):** Tag `3d0e146` / `main dcff352` (ต่อจาก v1 `c91f67c`, v2 `53cab06`, v3 `76fd1c6`, `7dc502f`, `b02b856`) — GitHub Release `v0.1.5` (`HTTP 200`, `draft=False`, `2026-12-17T11:26:18Z`), Concept DOI `10.5281/zenodo.25091770`, Version DOI `v0.1.5`: `10.5281/zenodo.25329874`.
 2. **AnemoCore (`v0.3.7`):** Tag `e8ce580` / `main a8ce43e` — GitHub Release `v0.3.7` (`HTTP 200`, `4` assets), Zenodo Version DOI `10.5281/zenodo.25317517` (Concept DOI `10.5281/zenodo.24495519`).
 3. **StromaCore (`v0.1.4`):** Tag `a103c4d` / `main 394bc3f` — GitHub Release `v0.1.4` (`HTTP 200`, `3` assets), Zenodo Version DOI `10.5281/zenodo.25317518` (Concept DOI `10.5281/zenodo.24572198`).
-4. **InvariaCore (`v0.2.4`):** Tag `a93043e` / `main ec8f06c` — GitHub Release `v0.2.4` (`HTTP 200`, `6` assets), Zenodo Version DOI `10.5281/zenodo.25324669` (Concept DOI `10.5281/zenodo.24570186`).
+4. **InvariaCore (`v0.2.4`):** Tag `a93043e` / `main 09639b8` — GitHub Release `v0.2.4` (`HTTP 200`, `6` assets), Zenodo Version DOI `10.5281/zenodo.25324669` (Concept DOI `10.5281/zenodo.24570186`).
 5. **AetioCore (`v0.1.8`):** Tag `51ac257` / `main 9415519` — GitHub Release `v0.1.8` (`HTTP 200`, `6` assets), Zenodo Version DOI `10.5281/zenodo.25318158` (Concept DOI `10.5281/zenodo.24568458`).
-6. **ICSO-Core (`v0.1.4`):** Tag `2cb354c` / `main 94b571a` — GitHub Release `v0.1.4` (`HTTP 200`, `4` assets), PyPI `icso-core 0.1.4` (`200 OK`), Zenodo Version DOI `10.5281/zenodo.25323564` (Concept DOI `10.5281/zenodo.25149707`).
+6. **ICSO-Core (`v0.1.4`):** Tag `2cb354c` / `main a023363` (หลัง Lean `4.37.1` `8d2d213`) — GitHub Release `v0.1.4` (`HTTP 200`, `4` assets), PyPI `icso-core 0.1.4` (`200 OK`), Zenodo Version DOI `10.5281/zenodo.25323564` (Concept DOI `10.5281/zenodo.25149707`).
 7. **ecowind-benchmarks (`v0.1.0`):** `main 67f7714` — พอร์ทัลตาราง Benchmark และแคตตาล็อกฐานข้อมูล.
 8. **icso-ai (`v0.1.0`):** `[LOCAL PROTOTYPE]` (`(private local workspace)`).
 9. **icso-dl-rust (`v0.1.0`):** `[LOCAL PROTOTYPE]` (`(private local workspace)`).
