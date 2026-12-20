@@ -22,7 +22,7 @@
  - [3.1 ภาพรวม Workspace `CoreHub v0.1.5`](#31-ภาพรวม-workspace-corehub-v015)
  - [3.2 Crate `core-nonparam` (`#![no_std]`, Zero-Heap)](#32-crate-core-nonparam-no_std-zero-heap)
  - [3.3 Crate `core-ops` (`#![no_std]` + `alloc` opt-in)](#33-crate-core-ops-no_std-alloc-opt-in)
- - [3.4 Crate `core-wavelet` (`#![no_std]`, Zero-BLAS, Papers 113–120)](#section)
+ - [3.4 Crate `core-wavelet` (`#![no_std]`, Zero-BLAS)](#section)
  - [3.5 Crate `core-verify` (`std`-only) และ `corehub-py`](#35-crate-core-verify-std-only-และ-corehub-py)
 - [บทที่ 4: Layer 1 — 4 Spoke Repositories (`AnemoCore`, `StromaCore`, `InvariaCore`, `AetioCore`)](#บทท-4-layer-1-4-spoke-repositories-anemocore-stromacore-invariacore-aetiocore)
  - [4.1 `AnemoCore v0.3.7` (พลศาสตร์ลม 3D Wake, Arrhenius และพยากรณ์กังหัน)](#41-anemocore-v037-พลศาสตรลม-3d-wake-arrhenius-และพยากรณกงหน)
@@ -49,7 +49,7 @@
  - [7.5 ผลการทวนสอบโปรโตคอลรอบ v2 (Split-Conformal, Online ACI, MAD Pre-filter และ Matched `StromaRegressor`)](#75-ผลการทวนสอบโปรโตคอลรอบ-v2-split-conformal-online-aci-mad-pre-filter-และ-matched-stromaregressor)
  - [7.6 ผลการทวนสอบข้าม 22 ฐานข้อมูล (รอบ v3, `SEED = 42`) และ Track B/C](#76-ผลการทวนสอบขาม-22-ฐานขอมล-รอบ-v3-seed-42-และ-track-bc)
  - [7.7 ผลการทวนสอบ Thermal Normal Behavior Model (NBM) ในหน่วยอุณหภูมิจริง (`°C`, `CoreHub ecc3fe4`)](#77-ผลการทวนสอบ-thermal-normal-behavior-model-nbm-ในหนวยอณหภมจรง-c-corehub-ecc3fe4)
- - [7.8 การทวนสอบ Born-PMM Imputation และผลกระทบต่อ Jensen Correction (`CoreHub 7dc502f`)](#78-การทวนสอบ-born-pmm-imputation-และผลกระทบตอ-jensen-correction-corehub-7dc502f)
+ - [7.8 การทวนสอบ Born-PMM Imputation, Gap-Duration Tilting และผลกระทบต่อ Jensen Correction (`CoreHub b02b856`)](#78-การทวนสอบ-born-pmm-imputation-gap-duration-tilting-และผลกระทบตอ-jensen-correction-corehub-b02b856)
 - [บทที่ 8: แผนงานต่อเนื่อง `[WIP]` และ `[PLANNED]` (แผนต่อยอดระยะถัดไป)](#section)
  - [8.1 งานวิศวกรรมระยะสั้น (Short-Term Engineering Backlog)](#81-งานวศวกรรมระยะสน-short-term-engineering-backlog)
  - [8.2 ส่วนเสริม Workstation & Edge AI (`[DESIGN / PLANNED]`)](#82-สวนเสรม-workstation-edge-ai-design-planned)
@@ -218,7 +218,7 @@ Across 54 isolated 5-axis benchmark runs (`SMARTEOLE`, `Kelmarsh`, `Penmanshiel`
 - **โมดูลคณิตศาสตร์และตัวแก้สมการ:**
  - `math_special.rs` (3-term normalized Hermite basis), `gsor_sheaf.rs`, `sem_pca_sheaf.rs`, `fisher_arrhenius.rs`, `tropical_arrhenius.rs`, `mfg_arrhenius_bid.rs`, `ot_fleet_arrh.rs`, และ `thermo_speed_limit.rs`
 
-## 3.4 Crate `core-wavelet` (`#![no_std]`, Zero-BLAS, Papers 113–120)
+## 3.4 Crate `core-wavelet` (`#![no_std]`, Zero-BLAS)
 ตรวจจาก `core-wavelet/src/lib.rs` (private local workspace) กำหนด `#![forbid(unsafe_code)]`, 3 Shared Traits (`WaveletFilter`, `LiftingScheme<T>`, `MultiScaleBank`), Radix-2 FFT/IFFT แบบ iterative ไร้ Heap (`fft_radix2_in_place`) และครบทั้ง **8 โมดูล**:
 1. `scattering.rs`: 2nd-order analytic Morlet `WaveletScattering` ($S^{(0..2)}$) คงพลังงานและเสถียรต่อการยืดหด $\varepsilon \in [-0.2, 0.2]$
 2. `sheaf_wavelet.rs`: `ChebyshevSheafWavelet` บน `MatrixFreeOp` ความซับซ้อน $O(K |E| d^2)$
@@ -701,18 +701,21 @@ $$\frac{\partial \mathcal{R}_{\text{smooth}}}{\partial c_m} = (2m+1)c_m - \sqrt{
 
 ---
 
-## 7.8 การทวนสอบ Born-PMM Imputation และผลกระทบต่อ Jensen Correction (`CoreHub 7dc502f`)
-การเติมค่าหายแบบ deterministic (เช่น linear interpolation หรือ point regression) กดความแปรปรวนเฉพาะช่วงที่ขาดหายให้เข้าใกล้ศูนย์ ทำให้เกิดการประเมิน Arrhenius cumulative thermal damage (CTD) ต่ำกว่าความเป็นจริง แม้จะใช้ตัวแก้ความโค้งของฟังก์ชันความเสียหายแล้วก็ตาม โมดูล `core-nonparam` (`missing_mech.rs`, `#![no_std]` Zero-Heap, fail-closed `Err("empty_donor_pool")`, `14/14` tests passed) จึงเพิ่มโหมด `born_hermite_sample` เพื่อรักษา variance ratio และลด CTD bias บนข้อมูล SCADA (`SEED = 42`, `bench_imputation_jensen.py`, `48` แถว)
+## 7.8 การทวนสอบ Born-PMM Imputation, Gap-Duration Tilting และผลกระทบต่อ Jensen Correction (`CoreHub b02b856`)
+การเติมค่าหายแบบ deterministic (เช่น linear interpolation หรือ point regression) กดความแปรปรวนเฉพาะช่วงที่ขาดหายให้เข้าใกล้ศูนย์ ทำให้เกิดการประเมิน Arrhenius cumulative thermal damage (CTD) ต่ำกว่าความเป็นจริง แม้จะใช้ตัวแก้ความโค้งของฟังก์ชันความเสียหายแล้วก็ตาม โมดูล `core-nonparam` (`missing_mech.rs`, `#![no_std]` Zero-Heap, fail-closed `Err("empty_donor_pool")`, `13` unit tests + `5` theorem tests passed, `clippy -D warnings` = `0`) จึงมีทั้งโหมด `born_hermite_sample` (`7dc502f`) และโหมดเสริม `gap_duration_tilted_born_pmm` (`b02b856`, ใช้ stack scratchpad ขนาด `MAX_CAND = 64` และ exponential tilting `w_k = exp(gamma * y_k - eta_max)` ที่เสถียรด้วย log-sum-exp พร้อม fallback สู่ `gamma = 0` เมื่อ `sigma1_sq <= 1e-12`) บนข้อมูล SCADA (`SEED = 42`, `bench_imputation_jensen.py`, `60` แถว จาก `4` ชุดข้อมูล)
 
-| ชุดข้อมูล / กลไก | Missing % | `deterministic_linear` (`var_ratio` / `CTD_bias`) | `born_hermite_sample` (`var_ratio` / `CTD_bias`) | หมายเหตุ |
-| :--- | :---: | :---: | :---: | :--- |
-| `DB4_Penmanshiel` (`mar`) | `29.00%` | `0.9647` / `-2.807%` | **`0.9951` / `+0.021%`** | ใกล้สมดุลทั้ง variance และ CTD |
-| `DB5_LaHauteBorne` (`mar`) | `29.45%` | `0.9575` / `-1.675%` | **`1.0023` / `-0.080%`** | ลด bias ได้เกือบทั้งหมด |
-| `synthetic_seed42` (`block_mnar`) | `15.35%` | `0.9371` / `-4.214%` | `0.9728` / `-2.007%` | ลด bias ได้ ~ครึ่งหนึ่ง |
-| `DB3_Kelmarsh` (`block_mnar`) | `18.50%` | `0.9948` / `+0.380%` | `1.0450` / `-3.824%` | ยังมี bias ลบ (unobserved regime shift) |
-| `DB5_LaHauteBorne` (`block_mnar`) | `19.85%` | `0.9883` / `+0.216%` | `0.9742` / `-2.938%` | ยังมี bias ลบ (unobserved regime shift) |
+| ชุดข้อมูล / กลไก | Missing % | `deterministic_linear` (`var_ratio` / `CTD_bias`) | `born_hermite_sample` (`var_ratio` / `CTD_bias` / `cov_Q95`) | `gap_tilted_born_pmm` (`var_ratio` / `CTD_bias` / `cov_Q95`) | ข้อสังเกต |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `DB4_Penmanshiel` (`mar`) | `29.00%` | `0.9647` / `-2.807%` | **`0.9951` / `+0.021%` / `1.0000`** | `0.9729` / `-1.399%` / `1.0000` | `born_hermite_sample` ดีสุดบน `MAR` |
+| `DB5_LaHauteBorne` (`mar`) | `29.45%` | `0.9575` / `-1.675%` | **`1.0023` / `-0.080%` / `0.9975`** | `0.9662` / `-1.226%` / `0.9983` | `born_hermite_sample` ดีสุดบน `MAR` |
+| `DB3_Kelmarsh` (`mar`) | `28.40%` | `0.9903` / `-0.826%` | `1.0049` / `+0.887%` / `0.9393` | **`0.9867` / `+0.321%` / `0.9577`** | Tilting ลด bias และเพิ่ม `cov_Q95` |
+| `synthetic_seed42` (`mcar`) | `20.40%` | `0.9637` / `-0.946%` | `0.9853` / `-0.465%` / `0.9951` | **`0.9941` / `-0.102%` / `0.9951`** | Tilting ลด bias และรักษา variance |
+| `synthetic_seed42` (`block_mnar`) | `15.35%` | `0.9371` / `-4.214%` | **`0.9728` / `-2.007%` / `0.9935`** | `0.9536` / `-3.322%` / `0.9902` | Tilting ไม่ช่วยกรณีไม่มี edge-jump จริง |
+| `DB3_Kelmarsh` (`block_mnar`) | `18.50%` | `0.9948` / `+0.380%` | `1.0450` / `-3.824%` / `0.9162` | **`1.0014` / `-0.535%` / `0.9905`** | ลด bias ~`86.0%` และดึง `cov_Q95` ขึ้น |
+| `DB4_Penmanshiel` (`block_mnar`) | `18.50%` | `1.0203` / `-2.381%` | **`0.9758` / `-1.353%` / `0.9973`** | `0.9549` / `-2.038%` / `0.9986` | `born_hermite_sample` เสถียรกว่า |
+| `DB5_LaHauteBorne` (`block_mnar`) | `19.85%` | `0.9883` / `+0.216%` | `0.9742` / `-2.938%` / `1.0000` | **`0.9592` / `-1.544%` / `1.0000`** | ลด bias เกือบครึ่งหนึ่ง (~`47.4%`) |
 
-> **ขอบเขตและข้อจำกัด:** `born_hermite_sample` ลด Jensen underestimation ได้ชัดเจนบน `MAR` และ `synthetic_seed42` (`block_mnar`) แต่ยังไม่สามารถขจัด bias ลบจาก unobserved regime shift (`DB3_Kelmarsh`, `DB5_LaHauteBorne` under `block_mnar`) ได้ทั้งหมด การใช้งานจริงจึงควรแนบ missingness indicator และ mask-aware conditioning เพิ่มเติม (พร้อมรองรับการทดสอบ Tensor Equivariance `bench_tensor_equivariance.py`: `3/3` passed)
+> **ขอบเขตและข้อจำกัด:** `gap_tilted_born_pmm` ลด Jensen underestimation และปรับปรุง `cov_Q95` ได้เด่นชัดบน `block_mnar` ที่มีการเปลี่ยนผ่านระดับสัญญาณบริเวณขอบช่องว่าง (`DB3_Kelmarsh`: `-3.824%` → `-0.535%`, `DB5_LaHauteBorne`: `-2.938%` → `-1.544%`) อย่างไรก็ตาม บน `MAR` แบบ stationary (`DB4_Penmanshiel`, `DB5_LaHauteBorne`) และ `block_mnar` ที่ไม่มี edge-jump สอดคล้อง (`synthetic_seed42`, `DB4_Penmanshiel`) โหมด `born_hermite_sample` แบบไม่ tilt ยังคงให้ bias ต่ำกว่า การใช้งานจริงจึงควรเปิดใช้ tilting แบบมีเงื่อนไขร่วมกับ missingness indicator และเกณฑ์ตรวจ edge drift (พร้อมรองรับการทดสอบ Tensor Equivariance `bench_tensor_equivariance.py`: `3/3` passed)
 
 ---
 
