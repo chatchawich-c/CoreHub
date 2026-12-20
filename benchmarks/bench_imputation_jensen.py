@@ -23,7 +23,7 @@ import numpy as np
 SEED = 42
 COREHUB_ROOT = pathlib.Path(__file__).resolve().parent.parent
 ARTIFACTS_DIR = COREHUB_ROOT / "artifacts"
-MODES = ["deterministic_linear", "locf", "pmm_donor", "born_hermite_sample"]
+MODES = ["deterministic_linear", "locf", "pmm_donor", "born_hermite_sample", "gap_tilted_born_pmm"]
 
 
 def _ctd(temp_c: np.ndarray, t_ref: float = 60.0, scale_c: float = 10.0) -> float:
@@ -62,6 +62,25 @@ def _impute(
         out[mask] = np.interp(idx_all[mask], obs_idx.astype(np.float64), obs_y)
         return out
 
+    # Precompute contiguous gap length and edge-jump estimate for gap_tilted_born_pmm
+    gap_info: dict[int, tuple[int, float]] = {}
+    if mode == "gap_tilted_born_pmm":
+        i = 0
+        while i < n:
+            if mask[i]:
+                s = i
+                while i < n and mask[i]:
+                    i += 1
+                e = i  # [s, e)
+                glen = e - s
+                left_val = y[s - 1] if s > 0 and not mask[s - 1] else float(np.mean(obs_y))
+                right_val = y[e] if e < n and not mask[e] else left_val
+                edge_mean = 0.5 * (left_val + right_val)
+                for idx in range(s, e):
+                    gap_info[idx] = (glen, edge_mean)
+            else:
+                i += 1
+
     miss_idx = np.flatnonzero(mask)
     for i in miss_idx:
         dists = np.abs(obs_px - proxy[i])
@@ -75,6 +94,22 @@ def _impute(
             base = float(donors[int(rng.integers(0, len(donors)))])
             # Variance-preserving perturbation matching local donor dispersion
             out[i] = base + 0.15 * sd * float(rng.normal()) if sd > 1e-12 else mu
+        elif mode == "gap_tilted_born_pmm":
+            mu = float(np.mean(donors))
+            var = float(np.var(donors))
+            sd = float(np.sqrt(var))
+            glen, edge_mean = gap_info.get(int(i), (1, mu))
+            m_cand = 32
+            cands = donors[rng.integers(0, len(donors), size=m_cand)] + (0.15 * sd * rng.normal(size=m_cand) if sd > 1e-12 else 0.0)
+            if var <= 1e-12 or glen <= 1:
+                out[i] = float(cands[0])
+            else:
+                delta_edge = edge_mean - mu
+                gamma_edge = float(np.clip(delta_edge / var, -2.0, 2.0))
+                eta = gamma_edge * cands
+                w = np.exp(eta - np.max(eta))
+                p = w / np.sum(w)
+                out[i] = float(rng.choice(cands, p=p))
         else:
             raise ValueError(f"Unknown mode: {mode}")
     return out

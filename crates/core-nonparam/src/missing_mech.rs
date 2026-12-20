@@ -254,13 +254,13 @@ pub fn impute_series_slice(
                 } else {
                     // Variance-preserving donor draw + Box-Muller residual jitter (eps_nll guarded)
                     let mut mean = 0.0;
-                    for t in 0..k {
-                        mean += top_y[t];
+                    for &v in top_y.iter().take(k) {
+                        mean += v;
                     }
                     mean /= k as f64;
                     let mut var = 0.0;
-                    for t in 0..k {
-                        let dv = top_y[t] - mean;
+                    for &v in top_y.iter().take(k) {
+                        let dv = v - mean;
                         var += dv * dv;
                     }
                     let sd = libm::sqrt(var / (k as f64));
@@ -274,6 +274,119 @@ pub fn impute_series_slice(
         }
     }
     Ok(n)
+}
+
+/// Maximum candidate draws stored on the stack for tilted importance resampling.
+pub const MAX_CAND: usize = 64;
+
+/// Compute clipped edge-jump tilt estimate `clip(delta_t_edge / sigma1_sq, -gamma_max, gamma_max)`.
+/// Falls back to `0.0` when `sigma1_sq <= 1e-12` or inputs are non-finite.
+#[inline]
+pub fn estimate_edge_tilt_gamma(delta_t_edge: f64, sigma1_sq: f64, gamma_max: f64) -> f64 {
+    if !delta_t_edge.is_finite() || !sigma1_sq.is_finite() || sigma1_sq <= 1e-12 {
+        return 0.0;
+    }
+    let g_max = if gamma_max.is_finite() && gamma_max > 0.0 {
+        gamma_max
+    } else {
+        0.0
+    };
+    (delta_t_edge / sigma1_sq).clamp(-g_max, g_max)
+}
+
+/// Zero-Heap `#![no_std]` Gap-Duration Tilted Born-PMM sampler using stack scratchpad `[f64; 64]`.
+///
+/// Computes `gamma(gap_len) = gamma0 + gamma1 * ln(1 + gap_len)`, draws `m_cand <= MAX_CAND`
+/// candidate samples from `donor_pool` with local dispersion jitter, applies log-sum-exp-stabilized
+/// exponential tilting `w_k = exp(gamma * y_k - eta_max)`, and selects one sample via stack CDF.
+/// Fails closed with `Err("empty_donor_pool")` when `donor_pool` contains no finite values.
+pub fn gap_duration_tilted_born_pmm(
+    donor_pool: &[f64],
+    gap_len: usize,
+    gamma0: f64,
+    gamma1: f64,
+    m_cand: usize,
+    seed: u64,
+) -> Result<f64, &'static str> {
+    let mut n_obs = 0usize;
+    let mut sum = 0.0f64;
+    for &v in donor_pool {
+        if v.is_finite() {
+            n_obs += 1;
+            sum += v;
+        }
+    }
+    if n_obs == 0 {
+        return Err("empty_donor_pool");
+    }
+    let mean = sum / (n_obs as f64);
+    let mut var = 0.0f64;
+    for &v in donor_pool {
+        if v.is_finite() {
+            let d = v - mean;
+            var += d * d;
+        }
+    }
+    let sigma1_sq = var / (n_obs as f64);
+    let sd = libm::sqrt(sigma1_sq);
+
+    // If donor variance collapses, fall back strictly to gamma = 0 (un-tilted Born-PMM)
+    let gamma = if sigma1_sq <= 1e-12 || !gamma0.is_finite() || !gamma1.is_finite() {
+        0.0
+    } else {
+        gamma0 + gamma1 * libm::log(1.0 + (gap_len as f64))
+    };
+
+    let mc = m_cand.clamp(1, MAX_CAND);
+    let mut cands = [0.0f64; MAX_CAND];
+    let mut weights = [0.0f64; MAX_CAND];
+    let mut rng = seed ^ 0xA076_1D64_78BD_642F;
+
+    // Collect finite candidate draws onto the stack
+    let dlen = donor_pool.len();
+    for c in cands.iter_mut().take(mc) {
+        let mut idx = ((_lcg_uniform(&mut rng) * (dlen as f64)) as usize).min(dlen - 1);
+        while !donor_pool[idx].is_finite() {
+            idx = (idx + 1) % dlen;
+        }
+        let u1 = _lcg_uniform(&mut rng).max(1e-12);
+        let u2 = _lcg_uniform(&mut rng);
+        let z = libm::sqrt(-2.0 * libm::log(u1)) * libm::cos(2.0 * core::f64::consts::PI * u2);
+        *c = donor_pool[idx] + 0.15 * sd * z;
+    }
+
+    if libm::fabs(gamma) <= 1e-15 {
+        return Ok(cands[0]);
+    }
+
+    // Numerically stable exponential tilting weights: subtract max exponent eta_max
+    let mut eta_max = f64::NEG_INFINITY;
+    for &yk in cands.iter().take(mc) {
+        let eta = gamma * yk;
+        if eta > eta_max {
+            eta_max = eta;
+        }
+    }
+    let mut w_sum = 0.0f64;
+    for (wk, &yk) in weights.iter_mut().zip(cands.iter()).take(mc) {
+        let w = libm::exp(gamma * yk - eta_max);
+        *wk = w;
+        w_sum += w;
+    }
+    if !w_sum.is_finite() || w_sum <= 0.0 {
+        return Ok(cands[0]);
+    }
+
+    // Cumulative distribution sampling on the stack
+    let target = _lcg_uniform(&mut rng) * w_sum;
+    let mut cdf = 0.0f64;
+    for k in 0..mc {
+        cdf += weights[k];
+        if target <= cdf {
+            return Ok(cands[k]);
+        }
+    }
+    Ok(cands[mc - 1])
 }
 
 #[cfg(test)]
@@ -420,5 +533,87 @@ mod tests {
             &mut out,
         );
         assert_eq!(res, Err("empty_donor_pool"));
+    }
+
+    #[test]
+    fn test_tilted_born_pmm_fail_closed_empty_donor() {
+        let empty: [f64; 0] = [];
+        assert_eq!(
+            gap_duration_tilted_born_pmm(&empty, 12, 0.1, 0.05, 32, 42),
+            Err("empty_donor_pool")
+        );
+        let all_nan = [f64::NAN, f64::INFINITY];
+        assert_eq!(
+            gap_duration_tilted_born_pmm(&all_nan, 12, 0.1, 0.05, 32, 42),
+            Err("empty_donor_pool")
+        );
+        assert_eq!(estimate_edge_tilt_gamma(5.0, 0.0, 2.0), 0.0);
+    }
+
+    #[test]
+    fn test_tilted_born_pmm_reduces_to_mar_at_gamma_zero() {
+        let donors = [52.0, 55.0, 58.0, 61.0, 64.0, 67.0];
+        let s0 = gap_duration_tilted_born_pmm(&donors, 18, 0.0, 0.0, 32, 42).unwrap();
+        let s1 = gap_duration_tilted_born_pmm(&donors, 18, 0.0, 0.0, 1, 42).unwrap();
+        assert!(libm::fabs(s0 - s1) < 1e-12);
+        // Collapsed variance also falls back to gamma = 0
+        let const_d = [60.0, 60.0, 60.0, 60.0];
+        let sc = gap_duration_tilted_born_pmm(&const_d, 24, 1.5, 0.8, 32, 42).unwrap();
+        assert!(libm::fabs(sc - 60.0) < 1e-12);
+    }
+
+    #[test]
+    fn test_tilted_born_pmm_monotone_arrhenius_shift() {
+        let donors = [50.0, 54.0, 58.0, 62.0, 66.0, 70.0];
+        let arrh = |t: f64| libm::exp((t - 60.0) / 10.0);
+        let mut ctd_g0 = 0.0;
+        let mut ctd_g1 = 0.0;
+        let mut ctd_g2 = 0.0;
+        let n_trials = 200u64;
+        for i in 0..n_trials {
+            let s = 42u64.wrapping_add(i.wrapping_mul(17));
+            ctd_g0 += arrh(gap_duration_tilted_born_pmm(&donors, 12, 0.0, 0.0, 32, s).unwrap());
+            ctd_g1 += arrh(gap_duration_tilted_born_pmm(&donors, 12, 0.15, 0.0, 32, s).unwrap());
+            ctd_g2 += arrh(gap_duration_tilted_born_pmm(&donors, 12, 0.45, 0.0, 32, s).unwrap());
+        }
+        assert!(ctd_g2 > ctd_g1 && ctd_g1 > ctd_g0, "g0={ctd_g0}, g1={ctd_g1}, g2={ctd_g2}");
+    }
+
+    #[test]
+    fn test_tilted_born_pmm_edge_jump_calibration() {
+        let mut s_init = 42u64;
+        const ND: usize = 64;
+        let mut donors = [0.0f64; ND];
+        for d in donors.iter_mut() {
+            let u1 = lcg_next(&mut s_init).max(1e-12);
+            let u2 = lcg_next(&mut s_init);
+            let z = libm::sqrt(-2.0 * libm::log(u1)) * libm::cos(2.0 * core::f64::consts::PI * u2);
+            *d = 60.0 + 6.0 * z;
+        }
+        let delta_mu = 5.0; // Block-MNAR upward shift (+5.0 K)
+        let mean_d = donors.iter().copied().sum::<f64>() / (ND as f64);
+        let var_d = donors.iter().map(|&x| (x - mean_d) * (x - mean_d)).sum::<f64>() / (ND as f64);
+        let gamma_edge = estimate_edge_tilt_gamma(delta_mu, var_d, 2.0);
+        assert!(gamma_edge > 0.0);
+
+        let arrh = |t: f64| libm::exp((t - 60.0) / 10.0);
+        let n_trials = 250u64;
+        let mut ctd_true = 0.0;
+        let mut ctd_mar = 0.0;
+        let mut ctd_tilt = 0.0;
+        for i in 0..n_trials {
+            let s = 42u64.wrapping_add(i.wrapping_mul(31));
+            let base = gap_duration_tilted_born_pmm(&donors, 24, 0.0, 0.0, 64, s).unwrap();
+            let tilt = gap_duration_tilted_born_pmm(&donors, 24, gamma_edge, 0.0, 64, s).unwrap();
+            ctd_true += arrh(base + delta_mu);
+            ctd_mar += arrh(base);
+            ctd_tilt += arrh(tilt);
+        }
+        let bias_mar = libm::fabs(ctd_mar - ctd_true);
+        let bias_tilt = libm::fabs(ctd_tilt - ctd_true);
+        assert!(
+            bias_tilt < 0.30 * bias_mar,
+            "Expected >70% bias reduction: bias_tilt={bias_tilt} vs bias_mar={bias_mar}"
+        );
     }
 }
