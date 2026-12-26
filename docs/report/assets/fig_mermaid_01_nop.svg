@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1560" viewBox="0 0 2400 1560">
+<rect width="2400" height="1560" fill="#FFFFFF"/>
+<text x="1200" y="66" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="36" font-weight="700" fill="#0F172A">Pure-Rust *Core / ICSO-Core &amp; Layer-3 Acyclic Dependency DAG</text>
+<rect x="40" y="98" width="2320" height="196" rx="20" ry="20" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>
+<text x="62" y="188" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">Layer 0</text>
+<text x="62" y="216" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">Primitives</text>
+<rect x="40" y="360" width="2320" height="228" rx="20" ry="20" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="2"/>
+<text x="62" y="466" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">Layer 1</text>
+<text x="62" y="494" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">4 Spokes</text>
+<rect x="40" y="670" width="2320" height="198" rx="20" ry="20" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+<text x="62" y="747" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">Layer 2</text>
+<text x="62" y="775" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">Closed-Loop</text>
+<text x="62" y="803" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">&amp; Risk</text>
+<rect x="40" y="956" width="2320" height="212" rx="20" ry="20" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="2"/>
+<text x="62" y="1040" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">Layer 3</text>
+<text x="62" y="1068" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">ML / Edge</text>
+<text x="62" y="1096" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#334155">Monorepo</text>
+<rect x="250" y="122" width="1090" height="150" rx="18" ry="18" fill="#E0F2FE" stroke="#1D6F8A" stroke-width="4"/>
+<text x="795" y="171" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#0F172A">Layer 0: CoreHub v0.1.5</text>
+<text x="795" y="209" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#334155">core-nonparam, core-ops, core-wavelet, core-verify, corehub-py</text>
+<text x="795" y="253" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1D6F8A">[Released / Zenodo .25329874 | Concept .25091770]</text>
+<rect x="1500" y="122" width="830" height="150" rx="18" ry="18" fill="#ECFDF5" stroke="#15803D" stroke-width="4"/>
+<text x="1915" y="166" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#0F172A">Portal: ecowind-benchmarks v0.1.0</text>
+<text x="1915" y="209" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#334155">Zero-Extraction Streaming &amp; Q1 Catalog</text>
+<text x="1915" y="253" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#15803D">[Benchmark Portal: main 6b5e69e | Peak RSS 147.61 MiB]</text>
+<rect x="220" y="386" width="485" height="172" rx="18" ry="18" fill="#FFFFFF" stroke="#1D6F8A" stroke-width="4"/>
+<text x="462" y="430" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#0F172A">AnemoCore v0.3.7</text>
+<text x="462" y="473" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#334155">Wind, Wake, Tobit-Olsen, Chirp RUL</text>
+<text x="462" y="515" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1D6F8A">[Released / Zenodo .25317517]</text>
+<rect x="735" y="386" width="485" height="172" rx="18" ry="18" fill="#FFFFFF" stroke="#1D6F8A" stroke-width="4"/>
+<text x="977" y="430" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#0F172A">StromaCore v0.1.4</text>
+<text x="977" y="473" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#334155">Born-Hermite, ACI, Lindblad Aging</text>
+<text x="977" y="515" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1D6F8A">[Released / Zenodo .25317518]</text>
+<rect x="1275" y="386" width="485" height="172" rx="18" ry="18" fill="#FFFFFF" stroke="#1D6F8A" stroke-width="4"/>
+<text x="1517" y="430" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#0F172A">InvariaCore v0.2.4</text>
+<text x="1517" y="473" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#334155">Sheaf Curvature, SpanGuard, PQC Policy</text>
+<text x="1517" y="515" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1D6F8A">[Released / Zenodo .25324669]</text>
+<rect x="1790" y="386" width="540" height="172" rx="18" ry="18" fill="#FFFFFF" stroke="#1D6F8A" stroke-width="4"/>
+<text x="2060" y="430" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#0F172A">AetioCore v0.1.8</text>
+<text x="2060" y="472" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#334155">PLSc-SEM, Rank-DAG, Lorentzian Causal Sheaf</text>
+<text x="2060" y="515" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1D6F8A">[Released / Zenodo .25318158]</text>
+<rect x="240" y="694" width="1000" height="150" rx="18" ry="18" fill="#FFFFFF" stroke="#1D6F8A" stroke-width="4"/>
+<text x="740" y="743" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#0F172A">Layer 2: ICSO-Core v0.1.5</text>
+<text x="740" y="781" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#334155">Closed-Loop Operator, PLC Bridge, AVF-PH-Sheaf, Lean 4</text>
+<text x="740" y="823" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1D6F8A">[Monorepo v0.1.5 / Prev DOI .25323564]</text>
+<rect x="1320" y="694" width="1010" height="150" rx="18" ry="18" fill="#FFFFFF" stroke="#1D6F8A" stroke-width="4"/>
+<text x="1825" y="743" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700" fill="#0F172A">Layer 2: StrategosCore v0.1.0</text>
+<text x="1825" y="781" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#334155">Sequential Risk, Credal Gating, Cauchy-Schwarz, E-Process</text>
+<text x="1825" y="823" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1D6F8A">[Released / PyPI 0.1.0 / Zenodo .25657759]</text>
+<rect x="240" y="982" width="880" height="160" rx="18" ry="18" fill="#FFFFFF" stroke="#6D28D9" stroke-width="4"/>
+<text x="680" y="1030" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#0F172A">Layer 3 (Python): icso-ml, icso-dl, icso-llm-guard</text>
+<text x="680" y="1069" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#334155">E-QLoRA QR-SVD, Circular Tobit, Born-Hermite</text>
+<text x="680" y="1112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#6D28D9">[ICSO-Core Monorepo | RTX 3060: 1669.81 MiB, ECE 0.0127]</text>
+<rect x="1460" y="982" width="870" height="160" rx="18" ry="18" fill="#FFFFFF" stroke="#6D28D9" stroke-width="4"/>
+<text x="1895" y="1030" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#0F172A">Layer 3 (Rust): icso-micro-nn (#![no_std])</text>
+<text x="1895" y="1069" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="400" fill="#334155">Fractional SoE, WSS-Net, DeepRUL, Spectral Guard, CondAE</text>
+<text x="1895" y="1112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#6D28D9">[ICSO-Core Monorepo | 7/7 Rust Tests, 0 Clippy]</text>
+<polyline points="1340,197 1500,197" fill="none" stroke="#15803D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1500,197 1486.3,203.1 1486.3,190.9" fill="#15803D"/>
+<polyline points="462,272 462,386" fill="none" stroke="#64748B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="462,386 455.9,372.3 468.1,372.3" fill="#64748B"/>
+<polyline points="977,272 977,386" fill="none" stroke="#64748B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="977,386 970.9,372.3 983.1,372.3" fill="#64748B"/>
+<polyline points="1517,272 1517,386" fill="none" stroke="#64748B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1517,386 1510.9,372.3 1523.1,372.3" fill="#64748B"/>
+<polyline points="2060,272 2060,386" fill="none" stroke="#64748B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="2060,386 2053.9,372.3 2066.1,372.3" fill="#64748B"/>
+<polyline points="1248,272 1248,636 1180,636 1180,694" fill="none" stroke="#B45309" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1180,694 1173.9,680.3 1186.1,680.3" fill="#B45309"/>
+<polyline points="1248,636 1380,636 1380,694" fill="none" stroke="#B45309" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1380,694 1373.9,680.3 1386.1,680.3" fill="#B45309"/>
+<polyline points="462,558 462,616 480,616 480,694" fill="none" stroke="#1D6F8A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="480,694 473.9,680.3 486.1,680.3" fill="#1D6F8A"/>
+<polyline points="977,558 977,616 780,616 780,694" fill="none" stroke="#1D6F8A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="780,694 773.9,680.3 786.1,680.3" fill="#1D6F8A"/>
+<polyline points="1517,558 1517,616 960,616 960,694" fill="none" stroke="#1D6F8A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="960,694 953.9,680.3 966.1,680.3" fill="#1D6F8A"/>
+<polyline points="2060,558 2060,616 1080,616 1080,694" fill="none" stroke="#1D6F8A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1080,694 1073.9,680.3 1086.1,680.3" fill="#1D6F8A"/>
+<polyline points="462,558 462,650 1500,650 1500,694" fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1500,694 1493.9,680.3 1506.1,680.3" fill="#0F766E"/>
+<polyline points="977,558 977,650 1680,650 1680,694" fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1680,694 1673.9,680.3 1686.1,680.3" fill="#0F766E"/>
+<polyline points="1517,558 1517,650 1880,650 1880,694" fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1880,694 1873.9,680.3 1886.1,680.3" fill="#0F766E"/>
+<polyline points="2060,558 2060,650 2060,650 2060,694" fill="none" stroke="#0F766E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="2060,694 2053.9,680.3 2066.1,680.3" fill="#0F766E"/>
+<polyline points="680,844 680,982" fill="none" stroke="#1D6F8A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="680,982 673.9,968.3 686.1,968.3" fill="#1D6F8A"/>
+<polyline points="1120,1062 1460,1062" fill="none" stroke="#6D28D9" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1460,1062 1446.3,1068.1 1446.3,1055.9" fill="#6D28D9"/>
+<rect x="1149" y="1016" width="283" height="37" rx="10" ry="10" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/><text x="1290" y="1041" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#4C1D95">.icso 32B Edge Binary (CRC32)</text>
+<rect x="40" y="1220" width="2320" height="120" rx="16" ry="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="80" y="1258" width="44" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#1D6F8A" stroke-width="4"/><text x="142" y="1288" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Released / Zenodo-MINTED</text>
+<rect x="720" y="1258" width="44" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#6D28D9" stroke-width="4"/><text x="782" y="1288" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Layer 3 Monorepo (Consolidated in ICSO-Core v0.1.5)</text>
+<rect x="1700" y="1258" width="44" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#15803D" stroke-width="4"/><text x="1762" y="1288" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Benchmark Portal</text>
+<text x="1200" y="1434" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" fill="#475569">EU Erasmus+ CBHE ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220) | Acyclic Dependency DAG</text>
+</svg>
