@@ -4,11 +4,15 @@
 extern crate std;
 
 pub mod chatterjee;
+pub mod conformal_eprocess;
 pub mod entanglement_rank;
+pub mod kalman_eprocess;
 pub mod logq_frame;
 pub mod maxent_abstention;
+pub mod mdl_eprocess;
 pub mod missing_mech;
 pub mod pw_ad;
+pub mod quantized_eprocess;
 pub mod rank_eprocess;
 pub mod theil_sen;
 pub mod thermal_logq;

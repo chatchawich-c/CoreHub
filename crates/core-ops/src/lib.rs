@@ -18,6 +18,7 @@ pub mod ot_fleet_arrh;
 pub mod sem_pca_sheaf;
 pub mod thermo_speed_limit;
 pub mod tropical_arrhenius;
+pub mod warped_metric;
 
 /// Error variants for shared `#![no_std]` matrix-free & numerical kernels.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
