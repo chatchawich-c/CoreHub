@@ -17,6 +17,7 @@ pub mod leaders_multifractal;
 pub mod lifting_int;
 pub mod lifting_robust;
 pub mod modwt;
+pub mod rydberg_spectrum;
 pub mod scattering;
 pub mod sheaf_wavelet;
 pub mod shearlet;

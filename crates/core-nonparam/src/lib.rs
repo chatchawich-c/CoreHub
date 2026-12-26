@@ -6,6 +6,7 @@ extern crate std;
 pub mod chatterjee;
 pub mod entanglement_rank;
 pub mod logq_frame;
+pub mod maxent_abstention;
 pub mod missing_mech;
 pub mod pw_ad;
 pub mod rank_eprocess;

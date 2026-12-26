@@ -10,7 +10,9 @@ extern crate alloc;
 
 pub mod fisher_arrhenius;
 pub mod gsor_sheaf;
+pub mod h3_cell;
 pub mod math_special;
+pub mod maxent_iproj;
 pub mod mfg_arrhenius_bid;
 pub mod ot_fleet_arrh;
 pub mod sem_pca_sheaf;
